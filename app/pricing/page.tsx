@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import { Button } from '@/components/ui/button'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -18,7 +18,7 @@ const pricingPlans = [
     name: 'Starter',
     description: 'Perfect for small businesses starting their digital journey',
     price: '150,000',
-    range: '150K – 300K',
+    range: '150K â€“ 300K',
     timeline: '2-4 weeks',
     popular: false,
     features: [
@@ -38,7 +38,7 @@ const pricingPlans = [
     name: 'Growth',
     description: 'For growing businesses needing e-commerce capabilities',
     price: '100,000',
-    range: '100K – 500K',
+    range: '100K â€“ 500K',
     timeline: '4-8 weeks',
     popular: true,
     features: [
@@ -59,7 +59,7 @@ const pricingPlans = [
     name: 'Enterprise',
     description: 'Custom solutions for large organizations',
     price: '300,000',
-    range: '300K – 3M+',
+    range: '300K â€“ 3M+',
     timeline: '8-16 weeks',
     popular: false,
     features: [
@@ -94,7 +94,7 @@ const faqs = [
   },
   {
     question: 'How do I pay via M-Pesa?',
-    answer: 'Go to M-Pesa → Lipa Na M-Pesa → Buy Goods and Services → Enter Business Number: 400200 → Enter Amount → Enter PIN → Send. Then WhatsApp confirmation to +254 714 694 493.',
+    answer: 'Go to M-Pesa â†’ Lipa Na M-Pesa â†’ Buy Goods and Services â†’ Enter Business Number: 400200 â†’ Enter Amount â†’ Enter PIN â†’ Send. Then WhatsApp confirmation to +254 714 694 493.',
   },
   {
     question: 'How long does a typical project take?',
@@ -122,7 +122,7 @@ export default function PricingPage() {
         <div className="text-center mb-16">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-6">
             <BadgeCheck className="w-4 h-4 text-primary" />
-            <span className="text-sm font-medium">Transparent Pricing • No Hidden Fees</span>
+            <span className="text-sm font-medium">Transparent Pricing â€¢ No Hidden Fees</span>
           </div>
           <h1 className="text-5xl md:text-6xl font-bold mb-6 tracking-tight">
             Simple,{' '}
@@ -234,7 +234,7 @@ export default function PricingPage() {
           <div className="p-6 md:p-8 bg-white dark:bg-neutral-900">
             <div className="relative w-full max-w-3xl mx-auto aspect-[3/2]">
               <Image
-                src="/payments/INTELLIWAVE PAYMENT.jpeg"
+                src="/payments/INTELLIWAVE PAYMENT.webp"
                 alt="IntelliWave Payment - Co-operative Bank Lipa Na M-Pesa Business Number 400200"
                 fill
                 className="object-contain rounded-2xl shadow-lg"

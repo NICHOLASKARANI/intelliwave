@@ -1,11 +1,11 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import { Button } from '@/components/ui/button'
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowRight, Quote, Linkedin, Mail, Building2, Rocket, GraduationCap } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'About IntelliWavve — Global Technology Company',
+  title: 'About IntelliWavve â€” Global Technology Company',
   description:
     'IntelliWavve is a global technology company engineering enterprise software, artificial intelligence, and digital commerce platforms. Founded in 2022 by Engineer Nicholas Karani.',
 }
@@ -14,11 +14,11 @@ const leadership = [
   {
     name: 'Nicholas Karani',
     title: 'Founder, CEO & Chairman of the Board',
-    credentials: 'Engineer · AI & Software',
-    image: '/leadership/ceo-nicholas-karani.jpg',
+    credentials: 'Engineer Â· AI & Software',
+    image: '/leadership/ceo-nicholas-karani.webp',
     bio: 'Engineer Nicholas Karani is the Founder, Chief Executive Officer and Chairman of the Board of IntelliWavve. Since establishing the company in 2022, he has led its strategic direction, technology vision and long-term development, driving the ambition to build an innovative technology company with global relevance. As the founding visionary, Nicholas provides executive leadership across corporate strategy, product innovation, software engineering and business development. His focus is on building scalable technology platforms, advancing intelligent systems and establishing a sustainable ecosystem that brings together enterprise software, artificial intelligence, automation and digital commerce. As Chairman of the Board, he provides strategic oversight and direction, supporting the company\'s long-term vision, governance and institutional growth.',
     quote:
-      'We are building intelligent operating systems with global ambition — engineered to solve real problems and create lasting value.',
+      'We are building intelligent operating systems with global ambition â€” engineered to solve real problems and create lasting value.',
     goals: [
       'Build scalable technology platforms for global relevance',
       'Advance intelligent systems across enterprise, AI and digital commerce',
@@ -30,7 +30,7 @@ const leadership = [
     name: 'Gefferson Mbeere',
     title: 'President & Chief Operating Officer',
     credentials: 'Operations & Execution',
-    image: '/leadership/coo-gefferson-mbeere.jpg',
+    image: '/leadership/coo-gefferson-mbeere.webp',
     bio: 'Gefferson Mbeere serves as President and Chief Operating Officer of IntelliWavve, providing executive leadership across business operations, organizational execution and operational development. Since IntelliWavve\'s founding in 2022, he has been part of the leadership journey, contributing to the company\'s development and its broader ambition to establish a sustainable and globally competitive technology ecosystem. In his role as President and COO, Gefferson focuses on translating corporate strategy into effective execution, strengthening operational structures, coordinating organizational priorities and supporting the company\'s continued growth. His responsibilities include driving operational efficiency, strengthening internal collaboration and ensuring that the company\'s strategic objectives are supported by disciplined execution.',
     quote:
       'Operational discipline turns ambition into execution. Every process must support responsible, sustainable scale.',
@@ -45,7 +45,7 @@ const leadership = [
     name: 'Kelvin Muchui',
     title: 'Chief Financial Officer',
     credentials: 'Finance & Strategy',
-    image: '/leadership/cfo-kelvin-muchui.jpg',
+    image: '/leadership/cfo-kelvin-muchui.webp',
     bio: 'Kelvin Muchui serves as Chief Financial Officer of IntelliWavve, providing financial leadership and supporting the company\'s long-term financial sustainability, strategic planning and responsible growth. As part of the executive leadership team, Kelvin contributes to financial strategy, budgeting, resource allocation, financial oversight and the development of structures that support sustainable business operations. His role focuses on strengthening financial discipline, supporting informed executive decision-making and aligning financial resources with the company\'s strategic priorities. Through effective financial management and forward-looking planning, he supports IntelliWavve\'s ambition to develop scalable products, expand its operations and build lasting institutional value.',
     quote:
       'Financial responsibility is the foundation of long-term innovation. Sustainable growth requires discipline at every level.',
@@ -60,7 +60,7 @@ const leadership = [
     name: 'Mark Mwangi',
     title: 'Chief Technology Officer',
     credentials: 'Engineering & Architecture',
-    image: '/leadership/cto-mark-mwangi.jpg',
+    image: '/leadership/cto-mark-mwangi.webp',
     bio: 'Mark Mwangi serves as Chief Technology Officer of IntelliWavve, providing technology leadership and contributing to the engineering direction, technical architecture and development of the company\'s technology ecosystem. His role focuses on advancing engineering standards, strengthening technical capabilities and supporting the development of reliable, secure and scalable software platforms. Working alongside the executive leadership team, he contributes to technology strategy, system architecture, infrastructure development and the continuous evolution of IntelliWavve\'s digital products. As IntelliWavve continues to expand its enterprise software, artificial intelligence and digital commerce capabilities, Mark\'s leadership supports the technical foundations necessary to build, maintain and scale innovative technology solutions.',
     quote:
       'Engineering excellence is not negotiable. We build secure, scalable systems designed to compete internationally.',
@@ -107,7 +107,7 @@ export default function AboutPage() {
               simplify complexity, strengthen decision-making, connect people and systems, and
               create opportunities for sustainable growth. Our ecosystem brings together enterprise
               software, artificial intelligence, digital commerce, business automation and custom
-              technology solutions — building interconnected platforms that help organizations
+              technology solutions â€” building interconnected platforms that help organizations
               operate more intelligently, efficiently and confidently across industries worldwide.
             </p>
             <p className="text-muted-foreground leading-relaxed">
@@ -115,7 +115,7 @@ export default function AboutPage() {
               shared commitment to engineering excellence, operational discipline, financial
               responsibility and continuous innovation. Our ambition extends beyond individual
               applications: we are building a connected technology ecosystem capable of supporting
-              businesses, enterprises and institutions across different industries and markets —
+              businesses, enterprises and institutions across different industries and markets â€”
               engineered from Africa, designed for the world.
             </p>
           </div>
@@ -123,8 +123,8 @@ export default function AboutPage() {
             <div className="absolute -inset-4 bg-gradient-to-br from-primary/30 via-accent/20 to-primary/10 rounded-[2.5rem] blur-3xl opacity-60 group-hover:opacity-80 transition-opacity duration-700" />
             <div className="relative aspect-square rounded-3xl overflow-hidden border border-primary/20 shadow-2xl shadow-primary/20 ring-1 ring-white/10 transition-all duration-500 group-hover:scale-[1.02] group-hover:shadow-primary/40">
               <Image
-                src="/products/intelliwavve-card.png"
-                alt="IntelliWavve — Engineering the Intelligence Behind Tomorrow"
+                src="/products/intelliwavve-card.webp"
+                alt="IntelliWavve â€” Engineering the Intelligence Behind Tomorrow"
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -175,24 +175,24 @@ export default function AboutPage() {
                 name: 'WaveCore ERP',
                 tagline: 'Enterprise Resource Planning',
                 description:
-                  'Integrated global business operations — finance, procurement, inventory, HR, CRM, manufacturing, and analytics in one intelligent platform.',
-                image: '/products/wavecore.png',
+                  'Integrated global business operations â€” finance, procurement, inventory, HR, CRM, manufacturing, and analytics in one intelligent platform.',
+                image: '/products/wavecore.webp',
                 href: '/wavecore-erp/auth/signup',
               },
               {
                 name: 'WavveMarket',
                 tagline: 'Digital Commerce Platform',
                 description:
-                  'Commerce infrastructure for sellers and marketplaces worldwide — with payments, logistics, and analytics built in.',
-                image: '/products/wavvemarket.png',
+                  'Commerce infrastructure for sellers and marketplaces worldwide â€” with payments, logistics, and analytics built in.',
+                image: '/products/wavvemarket.webp',
                 href: '/marketplace',
               },
               {
                 name: 'Wavve SI',
                 tagline: 'Applied Intelligence',
                 description:
-                  'Enterprise AI solutions — document processing, decision support, automation, and intelligent assistants for global business.',
-                image: '/products/wavveai.png',
+                  'Enterprise AI solutions â€” document processing, decision support, automation, and intelligent assistants for global business.',
+                image: '/products/wavveai.webp',
                 href: '/wavve-si',
               },
               {
@@ -200,7 +200,7 @@ export default function AboutPage() {
                 tagline: 'Engineering Services',
                 description:
                   'Bespoke software, cloud infrastructure, and integration engineering delivered by IntelliWavve engineering teams worldwide.',
-                image: '/products/custom-platforms.png',
+                image: '/products/custom-platforms.webp',
                 href: '/executives',
               },
             ].map((product) => (
@@ -348,7 +348,7 @@ export default function AboutPage() {
               </span>
             </h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              Building the intelligent infrastructure for a global economy — with partners who
+              Building the intelligent infrastructure for a global economy â€” with partners who
               share our ambition.
             </p>
           </div>
@@ -359,7 +359,7 @@ export default function AboutPage() {
                 icon: Building2,
                 title: 'Enterprise Clients',
                 description:
-                  'IntelliWavve partners with large enterprises to deploy WaveCore ERP across their operations — unifying finance, HR, procurement, manufacturing, and analytics into a single intelligent platform. Whether you operate across multiple subsidiaries, multiple markets, or multiple currencies, our enterprise team collaborates on deployment, integration, and continuous optimization.',
+                  'IntelliWavve partners with large enterprises to deploy WaveCore ERP across their operations â€” unifying finance, HR, procurement, manufacturing, and analytics into a single intelligent platform. Whether you operate across multiple subsidiaries, multiple markets, or multiple currencies, our enterprise team collaborates on deployment, integration, and continuous optimization.',
               },
               {
                 icon: Rocket,
@@ -396,7 +396,7 @@ export default function AboutPage() {
               <p className="text-muted-foreground leading-relaxed mb-4">
                 WaveCore ERP, WavveMarket, and Wavve SI are expanding beyond their African origins
                 into a wider international footprint. Today, IntelliWavve serves enterprises,
-                sellers, institutions, and consumers across industries — with a technology
+                sellers, institutions, and consumers across industries â€” with a technology
                 ecosystem engineered from Africa, designed for the world.
               </p>
               <p className="text-muted-foreground leading-relaxed">
