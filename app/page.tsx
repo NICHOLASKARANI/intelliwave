@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 
 import { useEffect, useState, useRef } from 'react'
 import { motion, useInView, useScroll, useTransform } from 'framer-motion'
@@ -27,7 +27,7 @@ import {
 import Link from 'next/link'
 
 // ============================================================
-// ANIMATED COUNTER â€” Smooth, professional
+// ANIMATED COUNTER Ã¢â‚¬â€ Smooth, professional
 // ============================================================
 function AnimatedCounter({ end, suffix = '' }: { end: number; suffix?: string }) {
   const [count, setCount] = useState(0)
@@ -71,7 +71,7 @@ const engineeringImages = [
 
 
 // ============================================================
-// HOMEPAGE â€” World-Class Enterprise Experience
+// HOMEPAGE Ã¢â‚¬â€ World-Class Enterprise Experience
 // ============================================================
 export default function HomePage() {
   const heroRef = useRef(null)
@@ -81,7 +81,7 @@ export default function HomePage() {
 
   return (
     <div className="overflow-hidden">
-      {/* ========================================== HERO â€” Cinematic with World Map Background ========================================== */}
+      {/* ========================================== HERO Ã¢â‚¬â€ Cinematic with World Map Background ========================================== */}
       <section ref={heroRef} className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-950 via-blue-950 to-slate-950 overflow-hidden">
         {/* Deep cosmos atmosphere */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-blue-900/40 via-slate-950/80 to-slate-950" />
@@ -103,7 +103,7 @@ export default function HomePage() {
           className="absolute bottom-0 left-0 right-0 h-[600px] bg-gradient-to-t from-purple-500/10 via-cyan-500/5 to-transparent blur-3xl" 
         />
 
-        {/* Orbiting rings â€” Earth-like orbital system */}
+        {/* Orbiting rings Ã¢â‚¬â€ Earth-like orbital system */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px]">
           <div className="absolute inset-0 rounded-full border border-blue-500/5 animate-spin" style={{ animationDuration: '45s' }} />
           <div className="absolute inset-12 rounded-full border border-purple-500/5 animate-spin" style={{ animationDuration: '28s', animationDirection: 'reverse' }} />
@@ -149,9 +149,9 @@ export default function HomePage() {
           )
         })}
 
-        {/* ═══ CINEMATIC ENHANCEMENT LAYERS (additive) ═══ */}
+        {/* â•â•â• CINEMATIC ENHANCEMENT LAYERS (additive) â•â•â• */}
 
-        {/* Vignette — dark corners */}
+        {/* Vignette â€” dark corners */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_30%,_rgba(0,0,0,0.6)_100%)] pointer-events-none" />
 
         {/* Diagonal light beam */}
@@ -215,7 +215,7 @@ export default function HomePage() {
             {/* Subheadline */}
             <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4, duration: 0.9 }}
               className="text-xl md:text-2xl text-gray-400 mb-14 max-w-3xl mx-auto leading-relaxed font-light">
-              Engineering the intelligent systems, enterprise platforms and digital foundations that will power the next era of human civilization — on Earth and beyond.
+              Engineering the intelligent systems, enterprise platforms and digital foundations that will power the next era of human civilization â€” on Earth and beyond.
             </motion.p>
 
           </div>
@@ -238,8 +238,8 @@ export default function HomePage() {
             <Link href="/executives" className="block group">
               <div className="relative overflow-hidden rounded-3xl shadow-2xl shadow-blue-500/10 group-hover:shadow-[0_30px_90px_-15px_rgba(59,130,246,0.45)] transition-all duration-700">
                 <img
-                  src="/banners/100-ecosystems.png"
-                  alt="100 Business Ecosystems — IntelliWavve"
+                  src="/banners/100-ecosystems.webp"
+                  alt="100 Business Ecosystems â€” IntelliWavve"
                   className="w-full block group-hover:scale-[1.02] transition-transform duration-700"
                   style={{ aspectRatio: '16 / 9', objectFit: 'cover' }}
                   loading="eager"
@@ -266,8 +266,8 @@ export default function HomePage() {
             <Link href="/wavecore-erp" className="block group">
               <div className="relative overflow-hidden rounded-3xl shadow-2xl shadow-cyan-500/10 group-hover:shadow-[0_30px_90px_-15px_rgba(6,182,212,0.45)] transition-all duration-700">
                 <img
-                  src="/banners/wavecore-erp.png"
-                  alt="WaveCore ERP — Enterprise Management Platform"
+                  src="/banners/wavecore-erp.webp"
+                  alt="WaveCore ERP â€” Enterprise Management Platform"
                   className="w-full block group-hover:scale-[1.02] transition-transform duration-700"
                   style={{ aspectRatio: '16 / 9', objectFit: 'cover' }}
                   loading="lazy"
@@ -294,8 +294,8 @@ export default function HomePage() {
             <Link href="/wavve-si" className="block group">
               <div className="relative overflow-hidden rounded-3xl shadow-2xl shadow-purple-500/10 group-hover:shadow-[0_30px_90px_-15px_rgba(168,85,247,0.45)] transition-all duration-700">
                 <img
-                  src="/banners/wavvesi.png"
-                  alt="Wavve SI — AI-Powered Business Systems"
+                  src="/banners/wavvesi.webp"
+                  alt="Wavve SI â€” AI-Powered Business Systems"
                   className="w-full block group-hover:scale-[1.02] transition-transform duration-700"
                   style={{ aspectRatio: '16 / 9', objectFit: 'cover' }}
                   loading="lazy"
@@ -322,8 +322,8 @@ export default function HomePage() {
             <Link href="/executives" className="block group">
               <div className="relative overflow-hidden rounded-3xl shadow-2xl shadow-blue-500/10 group-hover:shadow-[0_30px_90px_-15px_rgba(59,130,246,0.45)] transition-all duration-700">
                 <img
-                  src="/banners/delegation-guiding.png"
-                  alt="Digital Twin & Guided Transformation — IntelliWavve"
+                  src="/banners/delegation-guiding.webp"
+                  alt="Digital Twin & Guided Transformation â€” IntelliWavve"
                   className="w-full block group-hover:scale-[1.02] transition-transform duration-700"
                   style={{ aspectRatio: '16 / 9', objectFit: 'cover' }}
                   loading="lazy"
@@ -350,8 +350,8 @@ export default function HomePage() {
             <Link href="/executives" className="block group">
               <div className="relative overflow-hidden rounded-3xl shadow-2xl shadow-cyan-500/10 group-hover:shadow-[0_30px_90px_-15px_rgba(6,182,212,0.45)] transition-all duration-700">
                 <img
-                  src="/banners/onboarding-leaders.png"
-                  alt="Executive Leadership Network — IntelliWavve"
+                  src="/banners/onboarding-leaders.webp"
+                  alt="Executive Leadership Network â€” IntelliWavve"
                   className="w-full block group-hover:scale-[1.02] transition-transform duration-700"
                   style={{ aspectRatio: '16 / 9', objectFit: 'cover' }}
                   loading="lazy"
@@ -378,8 +378,8 @@ export default function HomePage() {
             <Link href="/wavve-si" className="block group">
               <div className="relative overflow-hidden rounded-3xl shadow-2xl shadow-purple-500/10 group-hover:shadow-[0_30px_90px_-15px_rgba(168,85,247,0.45)] transition-all duration-700">
                 <img
-                  src="/banners/teaching-wavvesi.png"
-                  alt="Teaching Wavve SI Across 8 Regions — IntelliWavve"
+                  src="/banners/teaching-wavvesi.webp"
+                  alt="Teaching Wavve SI Across 8 Regions â€” IntelliWavve"
                   className="w-full block group-hover:scale-[1.02] transition-transform duration-700"
                   style={{ aspectRatio: '16 / 9', objectFit: 'cover' }}
                   loading="lazy"
@@ -406,8 +406,8 @@ export default function HomePage() {
             <Link href="/marketplace" className="block group">
               <div className="relative overflow-hidden rounded-3xl shadow-2xl shadow-blue-500/10 group-hover:shadow-[0_30px_90px_-15px_rgba(59,130,246,0.45)] transition-all duration-700">
                 <img
-                  src="/banners/wavvemarket.png"
-                  alt="WavveMarket — Digital Commerce for Kenya"
+                  src="/banners/wavvemarket.webp"
+                  alt="WavveMarket â€” Digital Commerce for Kenya"
                   className="w-full block group-hover:scale-[1.02] transition-transform duration-700"
                   style={{ aspectRatio: '16 / 9', objectFit: 'cover' }}
                   loading="lazy"
@@ -434,8 +434,8 @@ export default function HomePage() {
             <Link href="/marketplace" className="block group">
               <div className="relative overflow-hidden rounded-3xl shadow-2xl shadow-purple-500/10 group-hover:shadow-[0_30px_90px_-15px_rgba(168,85,247,0.45)] transition-all duration-700">
                 <img
-                  src="/banners/join-wavvemarket.png"
-                  alt="Join IntelliWavve — Connected Digital Business"
+                  src="/banners/join-wavvemarket.webp"
+                  alt="Join IntelliWavve â€” Connected Digital Business"
                   className="w-full block group-hover:scale-[1.02] transition-transform duration-700"
                   style={{ aspectRatio: '16 / 9', objectFit: 'cover' }}
                   loading="lazy"
