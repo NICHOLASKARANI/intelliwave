@@ -226,13 +226,20 @@ export async function POST(request: NextRequest) {
     }
     // ==================== REDACT (visual) ====================
     else if (tool === 'REDACT') {
-      // Visual redaction: draw black rectangles over selected areas
-      const areas: any[] = Array.isArray(body.areas) ? body.areas : []
-      if (areas.length === 0) return NextResponse.json({ error: 'areas required (array of {page,x,y,width,height})' }, { status: 400 })
+      // Two modes: text search (auto-find) OR manual areas
+      const redactText = String(body.redactText || body.text || '').trim()
+      const manualAreas: any[] = Array.isArray(body.areas) ? body.areas : []
 
-      const doc = await PDFDocument.load(inputBytes)
+      if (!redactText && manualAreas.length === 0) {
+        return NextResponse.json({ error: 'redactText (string to find) OR areas (array) required' }, { status: 400 })
+      }
+
+      const doc = await PDFDocument.load(inputBytes, { ignoreEncryption: true })
       const pages = doc.getPages()
-      for (const area of areas) {
+      let redactedCount = 0
+
+      // --- Mode 1: Manual areas ---
+      for (const area of manualAreas) {
         const page = pages[area.page - 1]
         if (!page) continue
         page.drawRectangle({
@@ -243,9 +250,47 @@ export async function POST(request: NextRequest) {
           color: rgb(0, 0, 0),
           opacity: 1,
         })
+        redactedCount++
       }
+
+      // --- Mode 2: Text search (uses pdfjs-dist to find coordinates) ---
+      if (redactText) {
+        const pdfjs: any = await import('pdfjs-dist/legacy/build/pdf.mjs')
+        const pdf = await pdfjs.getDocument({ data: new Uint8Array(inputBytes) }).promise
+        for (let pn = 1; pn <= pdf.numPages; pn++) {
+          const pg = await pdf.getPage(pn)
+          const tc = await pg.getTextContent()
+          const page = pages[pn - 1]
+          if (!page) continue
+          for (const item of tc.items) {
+            if (item.str && item.str.includes(redactText)) {
+              const x = Number(item.transform[4] || 0)
+              const y = Number(item.transform[5] || 0)
+              const w = Number(item.width || (redactText.length * 6))
+              const h = Number(item.height || 12)
+              page.drawRectangle({
+                x: x - 1,
+                y: y - 2,
+                width: w + 2,
+                height: h + 4,
+                color: rgb(0, 0, 0),
+                opacity: 1,
+              })
+              redactedCount++
+            }
+          }
+        }
+        if (redactedCount === 0) {
+          return NextResponse.json({ error: 'Text not found: "' + redactText + '"' }, { status: 400 })
+        }
+      }
+
       outputBytes = await doc.save()
-      extra = { areasRedacted: areas.length }
+      extra = {
+        redacted: redactedCount,
+        mode: redactText ? 'text-search' : 'manual-areas',
+        warning: 'Visual redaction only — underlying text may still be extractable. For permanent removal, use a specialized tool.',
+      }
     }
     // ==================== METADATA EDIT ====================
     else if (tool === 'METADATA') {

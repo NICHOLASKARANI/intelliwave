@@ -51,14 +51,13 @@ const TOOLS = [
   { name: 'Edit PDF',         href: '/wavecore-erp/documents/tools/edit',       icon: FileEdit,       category: 'EDIT',     desc: 'Annotate + edit' },
   { name: 'Watermark',        href: '/wavecore-erp/documents/tools/watermark',  icon: Stamp,          category: 'EDIT',     desc: 'Add watermark' },
   { name: 'Sign PDF',         href: '/wavecore-erp/documents/tools/sign',       icon: PenTool,        category: 'EDIT',     desc: 'E-signature workflow' },
-  { name: 'Redact PDF',       href: '/wavecore-erp/documents/tools/redact',     icon: FileSearch,     category: 'EDIT',     desc: 'Remove sensitive content' },
+  { name: 'Redact PDF',       href: '/wavecore-erp/documents/tools/redact',     icon: FileSearch,     category: 'EDIT',     desc: 'Redact text (visual only)' },
 
   // SECURITY
   { name: 'Protect PDF',      href: '/wavecore-erp/documents/tools/protect',    icon: Lock,           category: 'SECURITY', desc: 'Add password' },
   { name: 'Unlock PDF',       href: '/wavecore-erp/documents/tools/unlock',     icon: Unlock,         category: 'SECURITY', desc: 'Remove password' },
 
   // AI
-  { name: 'OCR PDF',          href: '/wavecore-erp/documents/tools/ocr',        icon: Scan,           category: 'AI',       desc: 'Extract text from scans' },
   { name: 'AI Summarize',     href: '/wavecore-erp/documents/tools/summarize',  icon: Brain,          category: 'AI',       desc: 'Generate summary' },
   { name: 'Translate PDF',    href: '/wavecore-erp/documents/tools/translate',  icon: Languages,      category: 'AI',       desc: 'Multi-language' },
   { name: 'AI Statistics',    href: '/wavecore-erp/documents/tools/statistics', icon: Calculator,     category: 'AI',       desc: 'Word / reading analysis' },

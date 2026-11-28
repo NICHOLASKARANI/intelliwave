@@ -140,13 +140,14 @@ const TOOL_CONFIG: Record<string, {
   },
   redact: {
     title: 'Redact PDF',
-    description: 'Permanently remove sensitive content (visual redaction)',
+    description: 'Redact text (draws black boxes). Visual only — underlying text may remain extractable.',
     apiTool: 'REDACT',
     icon: FileSearch,
     color: 'from-red-500 to-rose-600',
     accept: '.pdf',
     options: [
-      { key: 'areas', label: 'Areas JSON [{page,x,y,width,height}]', type: 'text', default: '' },
+      { key: 'redactText', label: 'Text to redact (e.g., "John Doe", "12345")', type: 'text', default: '' },
+      { key: 'areas', label: 'Manual areas — optional (JSON: [{page:1,x:100,y:200,width:80,height:15}])', type: 'text', default: '' },
     ],
   },
   metadata: {
