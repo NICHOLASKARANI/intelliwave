@@ -91,3 +91,4 @@ check-result-*.txt
 *.bak-*
 *.bak
 
+scripts/backups/
