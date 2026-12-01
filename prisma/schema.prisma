@@ -198,6 +198,12 @@ model Organization {
   deviceCommands       DeviceCommand[]
   deviceFirmwares      DeviceFirmware[]
   deviceAlerts         DeviceAlert[]
+  mediaCollections     MediaCollection[]
+  mediaAssets          MediaAsset[]
+  mediaVersions        MediaVersion[]
+  mediaLicenses        MediaLicense[]
+  mediaUsages          MediaUsage[]
+  mediaRights          MediaRight[]
 }
 
 model Project {
@@ -4571,4 +4577,142 @@ model DeviceAlert {
   @@index([organizationId, deviceId, createdAt])
   @@index([organizationId, acknowledged, severity])
   @@map("DeviceAlert")
+}
+
+// ============================================================
+// MODULE #97 — DIGITAL ASSET & MEDIA RIGHTS
+// ============================================================
+
+model MediaCollection {
+  id             String   @id @default(cuid())
+  organizationId String
+  name           String
+  description    String?
+  kind           String   @default("GALLERY") // GALLERY | VIDEO_REEL | BRAND | DOCUMENT | GENERAL
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  assets       MediaAsset[]
+
+  @@index([organizationId, kind])
+  @@map("MediaCollection")
+}
+
+model MediaAsset {
+  id             String   @id @default(cuid())
+  organizationId String
+  collectionId   String?
+  title          String
+  description    String?
+  mediaType      String   @default("IMAGE") // IMAGE | VIDEO | AUDIO | DOCUMENT | ARCHIVE
+  mimeType       String?
+  externalUrl    String
+  thumbnailUrl   String?
+  sizeBytes      BigInt?
+  checksum       String?
+  tags           String[] @default([])
+  status         String   @default("ACTIVE") // ACTIVE | ARCHIVED | DRAFT
+  createdBy      String?
+  metadata       Json     @default("{}")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  collection   MediaCollection? @relation(fields: [collectionId], references: [id], onDelete: SetNull)
+  versions     MediaVersion[]
+  licenses     MediaLicense[]
+  usages       MediaUsage[]
+  rights       MediaRight[]
+
+  @@index([organizationId, status])
+  @@index([organizationId, mediaType])
+  @@index([organizationId, collectionId])
+  @@map("MediaAsset")
+}
+
+model MediaVersion {
+  id             String   @id @default(cuid())
+  organizationId String
+  assetId        String
+  versionLabel   String // "v1", "v2-final"
+  externalUrl    String
+  sizeBytes      BigInt?
+  notes          String?
+  createdBy      String?
+  createdAt      DateTime @default(now())
+
+  asset        MediaAsset   @relation(fields: [assetId], references: [id], onDelete: Cascade)
+  Organization Organization @relation(fields: [organizationId], references: [id])
+
+  @@index([organizationId, assetId, createdAt])
+  @@map("MediaVersion")
+}
+
+model MediaLicense {
+  id             String    @id @default(cuid())
+  organizationId String
+  assetId        String
+  licenseeName   String
+  licenseeEmail  String?
+  licenseType    String    @default("STANDARD") // STANDARD | EXTENDED | EXCLUSIVE | EDITORIAL | INTERNAL
+  feeKes         Float?
+  paymentRef     String? // M-Pesa trans ID
+  status         String    @default("ACTIVE") // ACTIVE | EXPIRED | REVOKED
+  validFrom      DateTime  @default(now())
+  validTo        DateTime?
+  notes          String?
+  createdBy      String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  asset        MediaAsset   @relation(fields: [assetId], references: [id], onDelete: Cascade)
+  usages       MediaUsage[]
+  Organization Organization @relation(fields: [organizationId], references: [id])
+
+  @@index([organizationId, assetId, status])
+  @@index([organizationId, status, validTo])
+  @@map("MediaLicense")
+}
+
+model MediaUsage {
+  id             String   @id @default(cuid())
+  organizationId String
+  licenseId      String
+  assetId        String
+  channel        String   @default("WEB") // WEB | SOCIAL | PRINT | BROADCAST | INTERNAL
+  location       String? // URL or physical location
+  notes          String?
+  occurredAt     DateTime @default(now())
+
+  license      MediaLicense @relation(fields: [licenseId], references: [id], onDelete: Cascade)
+  asset        MediaAsset   @relation(fields: [assetId], references: [id], onDelete: Cascade)
+  Organization Organization @relation(fields: [organizationId], references: [id])
+
+  @@index([organizationId, assetId, occurredAt])
+  @@index([organizationId, licenseId])
+  @@map("MediaUsage")
+}
+
+model MediaRight {
+  id             String    @id @default(cuid())
+  organizationId String
+  assetId        String
+  rightType      String // COPYRIGHT | TRADEMARK | MODEL_RELEASE | PROPERTY_RELEASE | EXCLUSIVITY
+  holder         String
+  territory      String? // "KE", "EA", "WORLD"
+  startsAt       DateTime  @default(now())
+  expiresAt      DateTime?
+  status         String    @default("ACTIVE") // ACTIVE | EXPIRING_SOON | EXPIRED | DISPUTED
+  documentUrl    String?
+  notes          String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  asset        MediaAsset   @relation(fields: [assetId], references: [id], onDelete: Cascade)
+  Organization Organization @relation(fields: [organizationId], references: [id])
+
+  @@index([organizationId, assetId, status])
+  @@index([organizationId, expiresAt])
+  @@map("MediaRight")
 }
