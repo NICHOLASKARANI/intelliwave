@@ -221,6 +221,13 @@ model Organization {
   rentalReservations   RentalReservation[]
   rentalMaintenances   RentalMaintenance[]
   rentalDocuments      RentalDocument[]
+  gymPlans             GymPlan[]
+  gymMembers           GymMember[]
+  gymMemberships       GymMembership[]
+  gymTrainers          GymTrainer[]
+  gymClasses           GymClass[]
+  gymBookings          GymBooking[]
+  gymAttendance        GymAttendance[]
 }
 
 model Project {
@@ -4252,7 +4259,7 @@ model TwinAlert {
   @@map("TwinAlert")
 }
 
-// ============================================ WAVVE SI ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â HOSPITAL & HEALTHCARE ============================================
+// ============================================ WAVVE SI ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â HOSPITAL & HEALTHCARE ============================================
 // Module 3: Patient EHR, Appointments, Labs, Wards, Admissions.
 // Tenant-isolated via organizationId. Added: 2026-11-30
 
@@ -4464,7 +4471,7 @@ model Admission {
 }
 
 // ============================================================
-// MODULE #98 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â SMART METERING & IoT
+// MODULE #98 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â SMART METERING & IoT
 // ============================================================
 
 model IotDevice {
@@ -4479,7 +4486,7 @@ model IotDevice {
   status          String    @default("ACTIVE") // ACTIVE | OFFLINE | MAINTENANCE | DECOMMISSIONED
   ingestToken     String?   @unique
   meterNumber     String? // for utility meters, M-Pesa-linked
-  tariffKesPerKwh Float? // KES per kWh (electricity) or per mÃƒâ€šÃ‚Â³ (water)
+  tariffKesPerKwh Float? // KES per kWh (electricity) or per mÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â³ (water)
   lastSeenAt      DateTime?
   firmwareId      String?
   metadata        Json      @default("{}")
@@ -4597,7 +4604,7 @@ model DeviceAlert {
 }
 
 // ============================================================
-// MODULE #97 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â DIGITAL ASSET & MEDIA RIGHTS
+// MODULE #97 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â DIGITAL ASSET & MEDIA RIGHTS
 // ============================================================
 
 model MediaCollection {
@@ -4735,7 +4742,7 @@ model MediaRight {
 }
 
 // ============================================================
-// SMART FACTORY Ã¢â‚¬â€ Module 20
+// SMART FACTORY ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Module 20
 // NOTICE: Model is "FactoryWorkOrder" to avoid collision with existing
 // "WorkOrder" (ERP manufacturing order, Module 1-19). Both coexist safely.
 // ============================================================
@@ -4855,7 +4862,7 @@ model FactoryWorkOrder {
 }
 
 // ============================================================
-// MODULE 19 â€” BEAUTY, SALON & SPA
+// MODULE 19 Ã¢â‚¬â€ BEAUTY, SALON & SPA
 // Note: our appointment model is "SalonAppointment" (not "Appointment")
 // to avoid collision with the existing Appointment model at line ~4308
 // that belongs to another module. Zero overlap.
@@ -4978,7 +4985,7 @@ model SalonPackageItem {
 }
 
 // ============================================================
-// MODULE 18 — CAR BOOKING & RENTAL
+// MODULE 18 â€” CAR BOOKING & RENTAL
 // All models prefixed "Rental*" to avoid collision with shared
 // Customer, Invoice, Contract, Reservation, Document models.
 // Zero overlap.
@@ -5123,4 +5130,158 @@ model RentalDocument {
   @@index([organizationId, reservationId])
   @@index([organizationId, customerId])
   @@index([organizationId, type])
+}
+
+// ============================================================
+// MODULE 17 — FITNESS & GYM MANAGEMENT
+// All models Gym* prefixed. Zero overlap with existing
+// Attendance, Customer, or other shared models.
+// ============================================================
+
+model GymPlan {
+  id             String   @id @default(cuid())
+  organizationId String
+  name           String
+  description    String?
+  kind           String   @default("MONTHLY") // MONTHLY | ANNUAL | CLASS_PACK | DAY_PASS | CORPORATE
+  durationDays   Int      @default(30)
+  priceKes       Decimal  @db.Decimal(12, 2)
+  classCredits   Int      @default(0)
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  memberships  GymMembership[]
+
+  @@index([organizationId, kind, isActive])
+  @@index([organizationId, name])
+}
+
+model GymMember {
+  id               String    @id @default(cuid())
+  organizationId   String
+  name             String
+  email            String?
+  phone            String?
+  gender           String? // MALE | FEMALE | OTHER
+  dateOfBirth      DateTime?
+  emergencyContact String?
+  notes            String?
+  status           String    @default("ACTIVE") // ACTIVE | FROZEN | CHURNED | INACTIVE
+  joinedAt         DateTime  @default(now())
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  organization Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  memberships  GymMembership[]
+  bookings     GymBooking[]
+  attendance   GymAttendance[]
+
+  @@index([organizationId, status])
+  @@index([organizationId, phone])
+  @@index([organizationId, email])
+}
+
+model GymMembership {
+  id               String   @id @default(cuid())
+  organizationId   String
+  memberId         String
+  planId           String
+  startAt          DateTime @default(now())
+  endAt            DateTime
+  status           String   @default("ACTIVE") // ACTIVE | EXPIRED | CANCELLED | FROZEN | PENDING
+  creditsRemaining Int      @default(0)
+  priceKes         Decimal  @db.Decimal(12, 2)
+  paymentStatus    String   @default("PENDING") // PENDING | PAID | REFUNDED
+  notes            String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  member       GymMember    @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  plan         GymPlan      @relation(fields: [planId], references: [id], onDelete: Restrict)
+
+  @@index([organizationId, status, endAt])
+  @@index([organizationId, memberId, status])
+  @@index([organizationId, planId])
+}
+
+model GymTrainer {
+  id             String   @id @default(cuid())
+  organizationId String
+  name           String
+  email          String?
+  phone          String?
+  specialty      String? // STRENGTH | YOGA | PILATES | HIIT | CARDIO | CROSSFIT | GENERAL
+  hourlyRateKes  Decimal? @db.Decimal(12, 2)
+  bio            String?
+  status         String   @default("ACTIVE") // ACTIVE | ON_LEAVE | INACTIVE
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  classes      GymClass[]
+
+  @@index([organizationId, status])
+  @@index([organizationId, specialty])
+}
+
+model GymClass {
+  id             String   @id @default(cuid())
+  organizationId String
+  name           String
+  trainerId      String?
+  category       String   @default("GENERAL") // STRENGTH | YOGA | PILATES | HIIT | CARDIO | CROSSFIT | SPIN | GENERAL
+  startAt        DateTime
+  endAt          DateTime
+  capacity       Int      @default(20)
+  bookedCount    Int      @default(0)
+  location       String?
+  status         String   @default("SCHEDULED") // SCHEDULED | IN_PROGRESS | COMPLETED | CANCELLED
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  trainer      GymTrainer?  @relation(fields: [trainerId], references: [id], onDelete: SetNull)
+  bookings     GymBooking[]
+
+  @@index([organizationId, startAt])
+  @@index([organizationId, status, startAt])
+  @@index([organizationId, trainerId, startAt])
+}
+
+model GymBooking {
+  id             String    @id @default(cuid())
+  organizationId String
+  classId        String
+  memberId       String
+  status         String    @default("BOOKED") // BOOKED | ATTENDED | NO_SHOW | CANCELLED
+  bookedAt       DateTime  @default(now())
+  attendedAt     DateTime?
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  gymClass     GymClass     @relation(fields: [classId], references: [id], onDelete: Cascade)
+  member       GymMember    @relation(fields: [memberId], references: [id], onDelete: Cascade)
+
+  @@unique([classId, memberId])
+  @@index([organizationId, memberId, bookedAt])
+  @@index([organizationId, classId, status])
+}
+
+model GymAttendance {
+  id             String    @id @default(cuid())
+  organizationId String
+  memberId       String
+  checkInAt      DateTime  @default(now())
+  checkOutAt     DateTime?
+  method         String    @default("MANUAL") // MANUAL | QR | CARD | FINGERPRINT
+  notes          String?
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  member       GymMember    @relation(fields: [memberId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, checkInAt])
+  @@index([organizationId, memberId, checkInAt])
 }
