@@ -204,6 +204,11 @@ model Organization {
   mediaLicenses        MediaLicense[]
   mediaUsages          MediaUsage[]
   mediaRights          MediaRight[]
+  machines             Machine[]
+  telemetryReadings    TelemetryReading[]
+  maintenanceLogs      MaintenanceLog[]
+  maintenanceAlerts    MaintenanceAlert[]
+  factoryWorkOrders    FactoryWorkOrder[]
 }
 
 model Project {
@@ -4235,7 +4240,7 @@ model TwinAlert {
   @@map("TwinAlert")
 }
 
-// ============================================ WAVVE SI — HOSPITAL & HEALTHCARE ============================================
+// ============================================ WAVVE SI â€” HOSPITAL & HEALTHCARE ============================================
 // Module 3: Patient EHR, Appointments, Labs, Wards, Admissions.
 // Tenant-isolated via organizationId. Added: 2026-11-30
 
@@ -4447,7 +4452,7 @@ model Admission {
 }
 
 // ============================================================
-// MODULE #98 — SMART METERING & IoT
+// MODULE #98 â€” SMART METERING & IoT
 // ============================================================
 
 model IotDevice {
@@ -4462,7 +4467,7 @@ model IotDevice {
   status          String    @default("ACTIVE") // ACTIVE | OFFLINE | MAINTENANCE | DECOMMISSIONED
   ingestToken     String?   @unique
   meterNumber     String? // for utility meters, M-Pesa-linked
-  tariffKesPerKwh Float? // KES per kWh (electricity) or per m³ (water)
+  tariffKesPerKwh Float? // KES per kWh (electricity) or per mÂ³ (water)
   lastSeenAt      DateTime?
   firmwareId      String?
   metadata        Json      @default("{}")
@@ -4580,7 +4585,7 @@ model DeviceAlert {
 }
 
 // ============================================================
-// MODULE #97 — DIGITAL ASSET & MEDIA RIGHTS
+// MODULE #97 â€” DIGITAL ASSET & MEDIA RIGHTS
 // ============================================================
 
 model MediaCollection {
@@ -4715,4 +4720,124 @@ model MediaRight {
   @@index([organizationId, assetId, status])
   @@index([organizationId, expiresAt])
   @@map("MediaRight")
+}
+
+// ============================================================
+// SMART FACTORY — Module 20
+// NOTICE: Model is "FactoryWorkOrder" to avoid collision with existing
+// "WorkOrder" (ERP manufacturing order, Module 1-19). Both coexist safely.
+// ============================================================
+
+model Machine {
+  id                String    @id @default(cuid())
+  organizationId    String
+  name              String
+  code              String
+  type              String    @default("GENERAL")
+  location          String?
+  manufacturer      String?
+  model             String?
+  serialNumber      String?
+  status            String    @default("ACTIVE")
+  healthScore       Int       @default(100)
+  installedAt       DateTime?
+  lastMaintenanceAt DateTime?
+  nextMaintenanceAt DateTime?
+  metadata          Json?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  organization      Organization       @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  telemetryReadings TelemetryReading[]
+  maintenanceLogs   MaintenanceLog[]
+  maintenanceAlerts MaintenanceAlert[]
+  workOrders        FactoryWorkOrder[]
+
+  @@unique([organizationId, code])
+  @@index([organizationId, status])
+  @@index([organizationId, nextMaintenanceAt])
+}
+
+model TelemetryReading {
+  id             String   @id @default(cuid())
+  organizationId String
+  machineId      String
+  metric         String
+  value          Float
+  unit           String?
+  status         String   @default("OK")
+  recordedAt     DateTime @default(now())
+  metadata       Json?
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  machine      Machine      @relation(fields: [machineId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, machineId, recordedAt])
+  @@index([organizationId, metric, recordedAt])
+}
+
+model MaintenanceLog {
+  id              String   @id @default(cuid())
+  organizationId  String
+  machineId       String
+  type            String   @default("PREVENTIVE")
+  description     String
+  technician      String?
+  cost            Decimal? @db.Decimal(14, 2)
+  downtimeMinutes Int?
+  performedAt     DateTime @default(now())
+  notes           String?
+  createdAt       DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  machine      Machine      @relation(fields: [machineId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, machineId, performedAt])
+}
+
+model MaintenanceAlert {
+  id                 String    @id @default(cuid())
+  organizationId     String
+  machineId          String
+  severity           String    @default("WARNING")
+  title              String
+  message            String?
+  predictedFailureAt DateTime?
+  acknowledged       Boolean   @default(false)
+  acknowledgedAt     DateTime?
+  acknowledgedBy     String?
+  createdAt          DateTime  @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  machine      Machine      @relation(fields: [machineId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, acknowledged, createdAt])
+  @@index([organizationId, machineId])
+}
+
+model FactoryWorkOrder {
+  id             String    @id @default(cuid())
+  organizationId String
+  orderNumber    String
+  machineId      String?
+  productName    String
+  quantity       Int
+  completedQty   Int       @default(0)
+  status         String    @default("PLANNED")
+  priority       String    @default("NORMAL")
+  scheduledStart DateTime?
+  scheduledEnd   DateTime?
+  actualStart    DateTime?
+  actualEnd      DateTime?
+  notes          String?
+  createdBy      String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  machine      Machine?     @relation(fields: [machineId], references: [id], onDelete: SetNull)
+
+  @@unique([organizationId, orderNumber])
+  @@index([organizationId, status])
+  @@index([organizationId, scheduledStart])
 }
