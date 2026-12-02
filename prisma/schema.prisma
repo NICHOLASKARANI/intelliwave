@@ -264,6 +264,12 @@ model Organization {
   subscriptionCycles         SubscriptionCycle[]
   subscriptionInvoices       SubscriptionInvoice[]
   dunningAttempts            DunningAttempt[]
+  adCampaigns                AdCampaign[]
+  adGroups                   AdGroup[]
+  adCreatives                AdCreative[]
+  adPlacements               AdPlacement[]
+  adSpends                   AdSpend[]
+  adConversions              AdConversion[]
 }
 
 model Project {
@@ -6266,4 +6272,137 @@ model DunningAttempt {
   @@index([organizationId, status, scheduledAt])
   @@index([organizationId, cycleId])
   @@map("DunningAttempt")
+}
+
+// ============================================================
+// MODULE #95 — DIGITAL ADVERTISING & CAMPAIGN
+// ============================================================
+
+model AdCampaign {
+  id             String    @id @default(cuid())
+  organizationId String
+  code           String
+  name           String
+  objective      String    @default("AWARENESS") // AWARENESS | LEADS | SALES | TRAFFIC | ENGAGEMENT
+  channel        String    @default("MULTI") // FACEBOOK | INSTAGRAM | GOOGLE | TIKTOK | RADIO | BILLBOARD | SMS | MULTI
+  status         String    @default("DRAFT") // DRAFT | ACTIVE | PAUSED | COMPLETED | ARCHIVED
+  budgetKes      Float     @default(0)
+  startDate      DateTime?
+  endDate        DateTime?
+  targetAudience String?
+  location       String?
+  notes          String?
+  createdBy      String?
+  metadata       Json      @default("{}")
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  organization Organization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  groups       AdGroup[]
+  creatives    AdCreative[]
+  placements   AdPlacement[]
+  spends       AdSpend[]
+  conversions  AdConversion[]
+
+  @@unique([organizationId, code])
+  @@index([organizationId, status])
+  @@index([organizationId, channel])
+  @@map("AdCampaign")
+}
+
+model AdGroup {
+  id             String   @id @default(cuid())
+  organizationId String
+  campaignId     String
+  name           String
+  audience       String?
+  budgetKes      Float    @default(0)
+  bidStrategy    String   @default("LOWEST_COST") // LOWEST_COST | TARGET_CPA | MANUAL
+  status         String   @default("ACTIVE")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  campaign     AdCampaign   @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  Organization Organization @relation(fields: [organizationId], references: [id])
+
+  @@index([organizationId, campaignId])
+  @@map("AdGroup")
+}
+
+model AdCreative {
+  id             String   @id @default(cuid())
+  organizationId String
+  campaignId     String
+  name           String
+  creativeType   String   @default("IMAGE") // IMAGE | VIDEO | TEXT | AUDIO | HTML
+  headline       String?
+  body           String?
+  externalUrl    String?
+  thumbnailUrl   String?
+  status         String   @default("ACTIVE")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  campaign     AdCampaign   @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  Organization Organization @relation(fields: [organizationId], references: [id])
+
+  @@index([organizationId, campaignId])
+  @@map("AdCreative")
+}
+
+model AdPlacement {
+  id             String   @id @default(cuid())
+  organizationId String
+  campaignId     String
+  channel        String // FACEBOOK | INSTAGRAM | GOOGLE | TIKTOK | RADIO | BILLBOARD | SMS
+  placementName  String // e.g. "Feed", "Story", "Search", "Drive-time 7-9am"
+  externalId     String? // platform id
+  status         String   @default("ACTIVE")
+  createdAt      DateTime @default(now())
+
+  campaign     AdCampaign   @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  Organization Organization @relation(fields: [organizationId], references: [id])
+
+  @@index([organizationId, campaignId])
+  @@index([organizationId, channel])
+  @@map("AdPlacement")
+}
+
+model AdSpend {
+  id             String   @id @default(cuid())
+  organizationId String
+  campaignId     String
+  spendDate      DateTime @default(now())
+  amountKes      Float
+  impressions    Int      @default(0)
+  clicks         Int      @default(0)
+  channel        String?
+  notes          String?
+  createdAt      DateTime @default(now())
+
+  campaign     AdCampaign   @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  Organization Organization @relation(fields: [organizationId], references: [id])
+
+  @@index([organizationId, campaignId, spendDate])
+  @@map("AdSpend")
+}
+
+model AdConversion {
+  id             String   @id @default(cuid())
+  organizationId String
+  campaignId     String
+  conversionType String   @default("LEAD") // LEAD | SALE | SIGNUP | CALL | VISIT
+  valueKes       Float?
+  paymentRef     String? // M-Pesa trans id
+  leadId         String? // existing Lead table id
+  customerId     String? // existing Customer table id
+  attributedAt   DateTime @default(now())
+  metadata       Json     @default("{}")
+
+  campaign     AdCampaign   @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  Organization Organization @relation(fields: [organizationId], references: [id])
+
+  @@index([organizationId, campaignId, attributedAt])
+  @@index([organizationId, conversionType])
+  @@map("AdConversion")
 }
