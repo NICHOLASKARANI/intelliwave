@@ -270,6 +270,12 @@ model Organization {
   adPlacements               AdPlacement[]
   adSpends                   AdSpend[]
   adConversions              AdConversion[]
+  geoLayers                  GeoLayer[]
+  geoFeatures                GeoFeature[]
+  geoFeatureProperties       GeoFeatureProperty[]
+  geoDatasets                GeoDataset[]
+  geoAnalysisRuns            GeoAnalysisRun[]
+  geoImports                 GeoImport[]
 }
 
 model Project {
@@ -6405,4 +6411,145 @@ model AdConversion {
   @@index([organizationId, campaignId, attributedAt])
   @@index([organizationId, conversionType])
   @@map("AdConversion")
+}
+
+// ============================================================
+// MODULE #94 — GIS & GEOSPATIAL INTELLIGENCE
+// ============================================================
+
+model GeoLayer {
+  id             String   @id @default(cuid())
+  organizationId String
+  code           String
+  name           String
+  description    String?
+  geometryType   String   @default("POINT") // POINT | LINESTRING | POLYGON | MULTIPOINT | MULTIPOLYGON | GEOMETRY
+  crs            String   @default("EPSG:4326")
+  layerType      String   @default("GENERAL") // ADMIN | LAND | DELIVERY | UTILITY | ASSET | GENERAL
+  status         String   @default("ACTIVE") // ACTIVE | ARCHIVED
+  metadata       Json     @default("{}")
+  createdBy      String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  features     GeoFeature[]
+  datasets     GeoDataset[]
+  imports      GeoImport[]
+  analyses     GeoAnalysisRun[]
+
+  @@unique([organizationId, code])
+  @@index([organizationId, status])
+  @@index([organizationId, layerType])
+  @@map("GeoLayer")
+}
+
+model GeoFeature {
+  id              String   @id @default(cuid())
+  organizationId  String
+  layerId         String
+  name            String?
+  geometry        Json // GeoJSON geometry {type, coordinates}
+  bbox            Json? // {minX,minY,maxX,maxY}
+  centroidLng     Float?
+  centroidLat     Float?
+  areaSqKm        Float?
+  lengthKm        Float?
+  county          String?
+  ward            String?
+  constituency    String?
+  status          String   @default("ACTIVE")
+  propertiesCount Int      @default(0)
+  metadata        Json     @default("{}")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  organization Organization         @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  layer        GeoLayer             @relation(fields: [layerId], references: [id], onDelete: Cascade)
+  properties   GeoFeatureProperty[]
+
+  @@index([organizationId, layerId])
+  @@index([organizationId, county])
+  @@index([organizationId, ward])
+  @@map("GeoFeature")
+}
+
+model GeoFeatureProperty {
+  id             String   @id @default(cuid())
+  organizationId String
+  featureId      String
+  key            String
+  value          String?
+  valueNum       Float?
+  createdAt      DateTime @default(now())
+
+  feature      GeoFeature   @relation(fields: [featureId], references: [id], onDelete: Cascade)
+  Organization Organization @relation(fields: [organizationId], references: [id])
+
+  @@index([organizationId, featureId, key])
+  @@map("GeoFeatureProperty")
+}
+
+model GeoDataset {
+  id             String   @id @default(cuid())
+  organizationId String
+  layerId        String
+  name           String
+  description    String?
+  sourceUrl      String?
+  format         String   @default("GEOJSON") // GEOJSON | WKT | CSV | KML | SHAPEFILE_URL
+  featureCount   Int      @default(0)
+  sizeBytes      BigInt?
+  checksum       String?
+  status         String   @default("READY") // PENDING | READY | FAILED
+  metadata       Json     @default("{}")
+  createdAt      DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  layer        GeoLayer     @relation(fields: [layerId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, layerId])
+  @@map("GeoDataset")
+}
+
+model GeoAnalysisRun {
+  id             String    @id @default(cuid())
+  organizationId String
+  layerId        String
+  name           String
+  analysisType   String    @default("COUNT") // COUNT | AREA_SUM | BBOX | NEAREST | CUSTOM
+  params         Json      @default("{}")
+  result         Json      @default("{}")
+  status         String    @default("COMPLETED")
+  costKes        Float?
+  runBy          String?
+  startedAt      DateTime  @default(now())
+  completedAt    DateTime?
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  layer        GeoLayer     @relation(fields: [layerId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, layerId, startedAt])
+  @@map("GeoAnalysisRun")
+}
+
+model GeoImport {
+  id              String    @id @default(cuid())
+  organizationId  String
+  layerId         String
+  fileName        String?
+  format          String    @default("GEOJSON")
+  featuresRead    Int       @default(0)
+  featuresCreated Int       @default(0)
+  featuresFailed  Int       @default(0)
+  status          String    @default("PENDING") // PENDING | RUNNING | COMPLETED | FAILED
+  errorLog        String?
+  startedAt       DateTime  @default(now())
+  completedAt     DateTime?
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  layer        GeoLayer     @relation(fields: [layerId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, layerId, startedAt])
+  @@map("GeoImport")
 }
