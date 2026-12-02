@@ -288,6 +288,12 @@ model Organization {
   apiCallLogs                ApiCallLog[]
   webhookSubscriptions       WebhookSubscription[]
   webhookDeliveries          WebhookDelivery[]
+  computeNodes               ComputeNode[]
+  storageVolumes             StorageVolume[]
+  networkSegments            NetworkSegment[]
+  capacityMetrics            CapacityMetric[]
+  incidentRecords            IncidentRecord[]
+  maintenanceWindows         MaintenanceWindow[]
 }
 
 model Project {
@@ -6852,4 +6858,146 @@ model WebhookDelivery {
   @@index([organizationId, subscriptionId, createdAt])
   @@index([organizationId, status, nextAttemptAt])
   @@map("WebhookDelivery")
+}
+
+// ============================================================
+// MODULE #91 — CLOUD INFRASTRUCTURE & DATA CENTRE
+// ============================================================
+
+model ComputeNode {
+  id             String   @id @default(cuid())
+  organizationId String
+  code           String
+  name           String
+  description    String?
+  provider       String   @default("ON_PREM") // AWS | GCP | AZURE | ON_PREM | OTHER
+  region         String?
+  instanceType   String?
+  cpuCores       Int?
+  memoryGb       Int?
+  diskGb         Int?
+  ipAddress      String?
+  status         String   @default("ACTIVE") // ACTIVE | STOPPED | MAINTENANCE | DECOMMISSIONED
+  costKesMonth   Float?
+  tags           String[] @default([])
+  metadata       Json     @default("{}")
+  createdBy      String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization        @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  storage      StorageVolume[]
+  network      NetworkSegment[]
+  metrics      CapacityMetric[]
+  incidents    IncidentRecord[]
+  maintenance  MaintenanceWindow[]
+
+  @@unique([organizationId, code])
+  @@index([organizationId, status])
+  @@index([organizationId, provider])
+  @@map("ComputeNode")
+}
+
+model StorageVolume {
+  id             String   @id @default(cuid())
+  organizationId String
+  nodeId         String?
+  name           String
+  volumeType     String   @default("SSD") // SSD | HDD | NVME | OBJECT | ARCHIVE
+  sizeGb         Int
+  usedGb         Float    @default(0)
+  mountPoint     String?
+  providerId     String?
+  status         String   @default("ACTIVE")
+  costKesMonth   Float?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  node         ComputeNode? @relation(fields: [nodeId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, nodeId])
+  @@index([organizationId, status])
+  @@map("StorageVolume")
+}
+
+model NetworkSegment {
+  id             String   @id @default(cuid())
+  organizationId String
+  nodeId         String?
+  name           String
+  cidr           String
+  vlan           Int?
+  gateway        String?
+  region         String?
+  status         String   @default("ACTIVE")
+  metadata       Json     @default("{}")
+  createdAt      DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  node         ComputeNode? @relation(fields: [nodeId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, nodeId])
+  @@map("NetworkSegment")
+}
+
+model CapacityMetric {
+  id             String   @id @default(cuid())
+  organizationId String
+  nodeId         String
+  metricKey      String // cpu_pct | mem_pct | disk_pct | net_mbps
+  value          Float
+  unit           String   @default("%")
+  recordedAt     DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  node         ComputeNode  @relation(fields: [nodeId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, nodeId, recordedAt])
+  @@index([organizationId, metricKey, recordedAt])
+  @@map("CapacityMetric")
+}
+
+model IncidentRecord {
+  id             String    @id @default(cuid())
+  organizationId String
+  nodeId         String?
+  severity       String    @default("WARNING") // INFO | WARNING | CRITICAL
+  title          String
+  description    String?
+  category       String    @default("OTHER") // OUTAGE | PERFORMANCE | SECURITY | CAPACITY | OTHER
+  status         String    @default("OPEN") // OPEN | INVESTIGATING | RESOLVED
+  resolvedBy     String?
+  resolvedAt     DateTime?
+  resolution     String?
+  detectedAt     DateTime  @default(now())
+  createdAt      DateTime  @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  node         ComputeNode? @relation(fields: [nodeId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, status])
+  @@index([organizationId, severity])
+  @@map("IncidentRecord")
+}
+
+model MaintenanceWindow {
+  id             String    @id @default(cuid())
+  organizationId String
+  nodeId         String?
+  title          String
+  description    String?
+  windowType     String    @default("PATCH") // PATCH | UPGRADE | MIGRATION | INSPECTION
+  status         String    @default("SCHEDULED") // SCHEDULED | IN_PROGRESS | COMPLETED | CANCELLED
+  scheduledStart DateTime
+  scheduledEnd   DateTime
+  actualStart    DateTime?
+  actualEnd      DateTime?
+  createdAt      DateTime  @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  node         ComputeNode? @relation(fields: [nodeId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, status, scheduledStart])
+  @@map("MaintenanceWindow")
 }
