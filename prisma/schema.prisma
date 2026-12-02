@@ -245,6 +245,11 @@ model Organization {
   evtRegistrations       EvtRegistration[]
   evtSessions            EvtSession[]
   evtSpeakers            EvtSpeaker[]
+  wstCustomers           WstCustomer[]
+  wstRoutes              WstRoute[]
+  wstCollections         WstCollection[]
+  wstBins                WstBin[]
+  wstRecyclingBatches    WstRecyclingBatch[]
 }
 
 model Project {
@@ -541,6 +546,7 @@ model Customer {
 
   @@index([organizationId], map: "idx_customer_org")
   evtRegistrations       EvtRegistration[]
+  wstCustomers           WstCustomer[]
 }
 
 model Contact {
@@ -5743,5 +5749,129 @@ model EvtSpeaker {
   @@index([organizationId])
   @@index([eventId])
   @@map("evt_speaker")
+}
+
+// ============================================================
+// MODULE #45 - WASTE MANAGEMENT & RECYCLING
+// ISOLATED: wst_* tables. Zero FK to Bin (warehouse), Invoice,
+// Product. Customer link is optional (external generators).
+// ============================================================
+
+model WstCustomer {
+  id             String   @id @default(cuid())
+  organizationId String
+  customerId     String?
+  name           String
+  phone          String?
+  email          String?
+  address        String?
+  customerType   String   @default("RESIDENTIAL")
+  zone           String?
+  gpsLatitude    Float?
+  gpsLongitude   Float?
+  status         String   @default("ACTIVE")
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization   Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  customer       Customer?       @relation(fields: [customerId], references: [id])
+  bins           WstBin[]
+  collections    WstCollection[]
+
+  @@index([organizationId])
+  @@index([status])
+  @@map("wst_customer")
+}
+
+model WstRoute {
+  id             String   @id @default(cuid())
+  organizationId String
+  name           String
+  code           String?
+  frequency      String   @default("WEEKLY")
+  zone           String?
+  driver         String?
+  vehicleReg     String?
+  status         String   @default("ACTIVE")
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization   Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  collections    WstCollection[]
+
+  @@index([organizationId])
+  @@map("wst_route")
+}
+
+model WstCollection {
+  id             String   @id @default(cuid())
+  organizationId String
+  customerId     String
+  routeId        String?
+  scheduledDate  DateTime
+  collectedAt    DateTime?
+  weightKg       Float?
+  wasteType      String   @default("GENERAL")
+  status         String   @default("SCHEDULED")
+  collectedBy    String?
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  customer       WstCustomer  @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  route          WstRoute?    @relation(fields: [routeId], references: [id])
+
+  @@index([organizationId])
+  @@index([customerId])
+  @@index([status])
+  @@map("wst_collection")
+}
+
+model WstBin {
+  id             String   @id @default(cuid())
+  organizationId String
+  customerId     String
+  code           String
+  size           String   @default("STANDARD")
+  wasteType      String   @default("GENERAL")
+  assignedAt     DateTime @default(now())
+  status         String   @default("ACTIVE")
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  customer       WstCustomer  @relation(fields: [customerId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, code])
+  @@index([organizationId])
+  @@index([customerId])
+  @@map("wst_bin")
+}
+
+model WstRecyclingBatch {
+  id             String   @id @default(cuid())
+  organizationId String
+  batchNumber    String
+  materialType   String
+  weightKg       Float
+  sourceNotes    String?
+  destination    String?
+  processedAt    DateTime?
+  status         String   @default("COLLECTED")
+  revenue        Float?
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, batchNumber])
+  @@index([organizationId])
+  @@index([status])
+  @@map("wst_recycling_batch")
 }
 
