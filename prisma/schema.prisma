@@ -98,136 +98,148 @@ model Subscription {
 }
 
 model Organization {
-  id                   String                 @id @default(cuid())
-  name                 String
-  email                String?
-  phone                String?
-  address              String?
-  logo                 String?
-  currency             String                 @default("KES")
-  timezone             String                 @default("Africa/Nairobi")
-  isActive             Boolean                @default(true)
-  trialEndsAt          DateTime?
-  createdAt            DateTime               @default(now())
-  updatedAt            DateTime               @updatedAt
-  ownerId              String
-  activities           Activity[]
-  attendances          Attendance[]
-  batches              Batch[]
-  chartOfAccounts      ChartOfAccount[]
-  customers            Customer[]
-  customerInvoices     CustomerInvoice[]
-  customerPayments     CustomerPayment[]
-  employees            Employee[]
-  employeeDocuments    EmployeeDocument[]
-  fiscalYears          FiscalYear[]
-  journalEntries       JournalEntry[]
-  leads                Lead[]
-  leaveBalances        LeaveBalance[]
-  leaveRequests        LeaveRequest[]
-  leaveTypes           LeaveType[]
-  opportunities        Opportunity[]
-  owner                User                   @relation("OrganizationOwner", fields: [ownerId], references: [id])
-  payrollItems         PayrollItem[]
-  payrollPeriods       PayrollPeriod[]
-  performanceReviews   PerformanceReview[]
-  products             Product[]
-  quotations           Quotation[]
-  routings             Routing[]
-  salesOrders          SalesOrder[]
-  serialNumbers        SerialNumber[]
-  stockMoves           StockMove[]
-  subscription         Subscription?
-  trainings            Training[]
-  trainingEnrollments  TrainingEnrollment[]
-  warehouses           Warehouse[]
-  members              User[]                 @relation("OrganizationMembers")
-  organizationSettings OrganizationSetting[]
-  taxRates             TaxRate[]
-  documentNumberings   DocumentNumbering[]
-  emailTemplates       EmailTemplate[]
-  integrations         Integration[]
-  currencies           Currency[]
-  roles                Role[]
-  fixedAssets          FixedAsset[]
-  statutoryRates       StatutoryRate[]
-  supplierInvoices     SupplierInvoice[]
-  restaurantTables     RestaurantTable[]
-  reservations         Reservation[]
-  housekeepingTasks    HousekeepingTask[]
-  guestServiceRequests GuestServiceRequest[]
-  prescriptions        Prescription[]
-  prescriptionItems    PrescriptionItem[]
-  controlledDrugLogs   ControlledDrugLog[]
-  insurancePolicies    InsurancePolicy[]
-  insuranceClaims      InsuranceClaim[]
-  workflowDefs         WorkflowDef[]
-  workflowStepDefs     WorkflowStepDef[]
-  workflowForms        WorkflowForm[]
-  workflowInstances    WorkflowInstance[]
-  workflowActions      WorkflowAction[]
-  ecomStore            EcomStore?
-  ecomCarts            EcomCart[]
-  ecomOrders           EcomOrder[]
-  ccareChildren        CcareChild[]
-  ccareGuardians       CcareGuardian[]
-  ccareAttendances     CcareChildAttendance[]
-  ispPlans             IspPlan[]
-  ispSubscribers       IspSubscriber[]
-  ispSubscriptions     IspSubscription[]
-  ispUsages            IspUsage[]
-  ispTickets           IspTicket[]
-  workflowTemplates    WorkflowTemplate[]
-  digitalTwins         DigitalTwin[]
-  twinSensors          TwinSensor[]
-  twinReadings         TwinReading[]
-  twinScenarios        TwinScenario[]
-  twinSimulations      TwinSimulation[]
-  twinAlerts           TwinAlert[]
-  patients             Patient[]
-  medicalRecords       MedicalRecord[]
-  appointments         Appointment[]
-  labOrders            LabOrder[]
-  labResults           LabResult[]
-  wards                Ward[]
-  beds                 Bed[]
-  admissions           Admission[]
-  iotDevices           IotDevice[]
-  iotDeviceGroups      IotDeviceGroup[]
-  deviceTelemetries    DeviceTelemetry[]
-  deviceCommands       DeviceCommand[]
-  deviceFirmwares      DeviceFirmware[]
-  deviceAlerts         DeviceAlert[]
-  mediaCollections     MediaCollection[]
-  mediaAssets          MediaAsset[]
-  mediaVersions        MediaVersion[]
-  mediaLicenses        MediaLicense[]
-  mediaUsages          MediaUsage[]
-  mediaRights          MediaRight[]
-  machines             Machine[]
-  telemetryReadings    TelemetryReading[]
-  maintenanceLogs      MaintenanceLog[]
-  maintenanceAlerts    MaintenanceAlert[]
-  factoryWorkOrders    FactoryWorkOrder[]
-  salonServices        SalonService[]
-  salonStaff           SalonStaff[]
-  salonClients         SalonClient[]
-  salonAppointments    SalonAppointment[]
-  salonPackages        SalonPackage[]
-  salonPackageItems    SalonPackageItem[]
-  rentalVehicles       RentalVehicle[]
-  rentalDrivers        RentalDriver[]
-  rentalCustomers      RentalCustomer[]
-  rentalReservations   RentalReservation[]
-  rentalMaintenances   RentalMaintenance[]
-  rentalDocuments      RentalDocument[]
-  gymPlans             GymPlan[]
-  gymMembers           GymMember[]
-  gymMemberships       GymMembership[]
-  gymTrainers          GymTrainer[]
-  gymClasses           GymClass[]
-  gymBookings          GymBooking[]
-  gymAttendance        GymAttendance[]
+  id                         String                      @id @default(cuid())
+  name                       String
+  email                      String?
+  phone                      String?
+  address                    String?
+  logo                       String?
+  currency                   String                      @default("KES")
+  timezone                   String                      @default("Africa/Nairobi")
+  isActive                   Boolean                     @default(true)
+  trialEndsAt                DateTime?
+  createdAt                  DateTime                    @default(now())
+  updatedAt                  DateTime                    @updatedAt
+  ownerId                    String
+  activities                 Activity[]
+  attendances                Attendance[]
+  batches                    Batch[]
+  chartOfAccounts            ChartOfAccount[]
+  customers                  Customer[]
+  customerInvoices           CustomerInvoice[]
+  customerPayments           CustomerPayment[]
+  employees                  Employee[]
+  employeeDocuments          EmployeeDocument[]
+  fiscalYears                FiscalYear[]
+  journalEntries             JournalEntry[]
+  leads                      Lead[]
+  leaveBalances              LeaveBalance[]
+  leaveRequests              LeaveRequest[]
+  leaveTypes                 LeaveType[]
+  opportunities              Opportunity[]
+  owner                      User                        @relation("OrganizationOwner", fields: [ownerId], references: [id])
+  payrollItems               PayrollItem[]
+  payrollPeriods             PayrollPeriod[]
+  performanceReviews         PerformanceReview[]
+  products                   Product[]
+  quotations                 Quotation[]
+  routings                   Routing[]
+  salesOrders                SalesOrder[]
+  serialNumbers              SerialNumber[]
+  stockMoves                 StockMove[]
+  subscription               Subscription?
+  trainings                  Training[]
+  trainingEnrollments        TrainingEnrollment[]
+  warehouses                 Warehouse[]
+  members                    User[]                      @relation("OrganizationMembers")
+  organizationSettings       OrganizationSetting[]
+  taxRates                   TaxRate[]
+  documentNumberings         DocumentNumbering[]
+  emailTemplates             EmailTemplate[]
+  integrations               Integration[]
+  currencies                 Currency[]
+  roles                      Role[]
+  fixedAssets                FixedAsset[]
+  statutoryRates             StatutoryRate[]
+  supplierInvoices           SupplierInvoice[]
+  restaurantTables           RestaurantTable[]
+  reservations               Reservation[]
+  housekeepingTasks          HousekeepingTask[]
+  guestServiceRequests       GuestServiceRequest[]
+  prescriptions              Prescription[]
+  prescriptionItems          PrescriptionItem[]
+  controlledDrugLogs         ControlledDrugLog[]
+  insurancePolicies          InsurancePolicy[]
+  insuranceClaims            InsuranceClaim[]
+  workflowDefs               WorkflowDef[]
+  workflowStepDefs           WorkflowStepDef[]
+  workflowForms              WorkflowForm[]
+  workflowInstances          WorkflowInstance[]
+  workflowActions            WorkflowAction[]
+  ecomStore                  EcomStore?
+  ecomCarts                  EcomCart[]
+  ecomOrders                 EcomOrder[]
+  ccareChildren              CcareChild[]
+  ccareGuardians             CcareGuardian[]
+  ccareAttendances           CcareChildAttendance[]
+  ispPlans                   IspPlan[]
+  ispSubscribers             IspSubscriber[]
+  ispSubscriptions           IspSubscription[]
+  ispUsages                  IspUsage[]
+  ispTickets                 IspTicket[]
+  workflowTemplates          WorkflowTemplate[]
+  digitalTwins               DigitalTwin[]
+  twinSensors                TwinSensor[]
+  twinReadings               TwinReading[]
+  twinScenarios              TwinScenario[]
+  twinSimulations            TwinSimulation[]
+  twinAlerts                 TwinAlert[]
+  patients                   Patient[]
+  medicalRecords             MedicalRecord[]
+  appointments               Appointment[]
+  labOrders                  LabOrder[]
+  labResults                 LabResult[]
+  wards                      Ward[]
+  beds                       Bed[]
+  admissions                 Admission[]
+  iotDevices                 IotDevice[]
+  iotDeviceGroups            IotDeviceGroup[]
+  deviceTelemetries          DeviceTelemetry[]
+  deviceCommands             DeviceCommand[]
+  deviceFirmwares            DeviceFirmware[]
+  deviceAlerts               DeviceAlert[]
+  mediaCollections           MediaCollection[]
+  mediaAssets                MediaAsset[]
+  mediaVersions              MediaVersion[]
+  mediaLicenses              MediaLicense[]
+  mediaUsages                MediaUsage[]
+  mediaRights                MediaRight[]
+  machines                   Machine[]
+  telemetryReadings          TelemetryReading[]
+  maintenanceLogs            MaintenanceLog[]
+  maintenanceAlerts          MaintenanceAlert[]
+  factoryWorkOrders          FactoryWorkOrder[]
+  salonServices              SalonService[]
+  salonStaff                 SalonStaff[]
+  salonClients               SalonClient[]
+  salonAppointments          SalonAppointment[]
+  salonPackages              SalonPackage[]
+  salonPackageItems          SalonPackageItem[]
+  rentalVehicles             RentalVehicle[]
+  rentalDrivers              RentalDriver[]
+  rentalCustomers            RentalCustomer[]
+  rentalReservations         RentalReservation[]
+  rentalMaintenances         RentalMaintenance[]
+  rentalDocuments            RentalDocument[]
+  gymPlans                   GymPlan[]
+  gymMembers                 GymMember[]
+  gymMemberships             GymMembership[]
+  gymTrainers                GymTrainer[]
+  gymClasses                 GymClass[]
+  gymBookings                GymBooking[]
+  gymAttendance              GymAttendance[]
+  constructionProjects       ConstructionProject[]
+  constructionSites          ConstructionSite[]
+  constructionSchedules      ConstructionSchedule[]
+  constructionTasks          ConstructionTask[]
+  constructionBoqItems       ConstructionBoqItem[]
+  constructionSubcontractors ConstructionSubcontractor[]
+  constructionInspections    ConstructionInspection[]
+  plmItems              PlmItem[]
+  plmRevisions          PlmRevision[]
+  plmSpecifications     PlmSpecification[]
+  plmEcrs               PlmEcr[]
+  plmQualityTests       PlmQualityTest[]
 }
 
 model Project {
@@ -770,6 +782,7 @@ model Product {
   ecomOrderItems EcomOrderItem[]
 
   @@index([organizationId], map: "idx_product_org")
+  plmItems              PlmItem[]
 }
 
 model StockQuantity {
@@ -4259,7 +4272,7 @@ model TwinAlert {
   @@map("TwinAlert")
 }
 
-// ============================================ WAVVE SI ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â HOSPITAL & HEALTHCARE ============================================
+// ============================================ WAVVE SI ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â HOSPITAL & HEALTHCARE ============================================
 // Module 3: Patient EHR, Appointments, Labs, Wards, Admissions.
 // Tenant-isolated via organizationId. Added: 2026-11-30
 
@@ -4471,7 +4484,7 @@ model Admission {
 }
 
 // ============================================================
-// MODULE #98 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â SMART METERING & IoT
+// MODULE #98 ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â SMART METERING & IoT
 // ============================================================
 
 model IotDevice {
@@ -4486,7 +4499,7 @@ model IotDevice {
   status          String    @default("ACTIVE") // ACTIVE | OFFLINE | MAINTENANCE | DECOMMISSIONED
   ingestToken     String?   @unique
   meterNumber     String? // for utility meters, M-Pesa-linked
-  tariffKesPerKwh Float? // KES per kWh (electricity) or per mÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â³ (water)
+  tariffKesPerKwh Float? // KES per kWh (electricity) or per mÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â³ (water)
   lastSeenAt      DateTime?
   firmwareId      String?
   metadata        Json      @default("{}")
@@ -4604,7 +4617,7 @@ model DeviceAlert {
 }
 
 // ============================================================
-// MODULE #97 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â DIGITAL ASSET & MEDIA RIGHTS
+// MODULE #97 ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â DIGITAL ASSET & MEDIA RIGHTS
 // ============================================================
 
 model MediaCollection {
@@ -4742,7 +4755,7 @@ model MediaRight {
 }
 
 // ============================================================
-// SMART FACTORY ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Module 20
+// SMART FACTORY ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Module 20
 // NOTICE: Model is "FactoryWorkOrder" to avoid collision with existing
 // "WorkOrder" (ERP manufacturing order, Module 1-19). Both coexist safely.
 // ============================================================
@@ -4862,7 +4875,7 @@ model FactoryWorkOrder {
 }
 
 // ============================================================
-// MODULE 19 Ã¢â‚¬â€ BEAUTY, SALON & SPA
+// MODULE 19 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â BEAUTY, SALON & SPA
 // Note: our appointment model is "SalonAppointment" (not "Appointment")
 // to avoid collision with the existing Appointment model at line ~4308
 // that belongs to another module. Zero overlap.
@@ -4985,7 +4998,7 @@ model SalonPackageItem {
 }
 
 // ============================================================
-// MODULE 18 â€” CAR BOOKING & RENTAL
+// MODULE 18 Ã¢â‚¬â€ CAR BOOKING & RENTAL
 // All models prefixed "Rental*" to avoid collision with shared
 // Customer, Invoice, Contract, Reservation, Document models.
 // Zero overlap.
@@ -5133,7 +5146,7 @@ model RentalDocument {
 }
 
 // ============================================================
-// MODULE 17 — FITNESS & GYM MANAGEMENT
+// MODULE 17 â€” FITNESS & GYM MANAGEMENT
 // All models Gym* prefixed. Zero overlap with existing
 // Attendance, Customer, or other shared models.
 // ============================================================
@@ -5285,3 +5298,306 @@ model GymAttendance {
   @@index([organizationId, checkInAt])
   @@index([organizationId, memberId, checkInAt])
 }
+
+// ============================================================
+// MODULE 16 — CONSTRUCTION & ENGINEERING
+// All models Construction* prefixed. Zero overlap with
+// existing Project, Contract, Invoice, Customer, Document.
+// ============================================================
+
+model ConstructionProject {
+  id             String    @id @default(cuid())
+  organizationId String
+  code           String
+  name           String
+  clientName     String?
+  location       String?
+  budgetKes      Decimal?  @db.Decimal(14, 2)
+  startDate      DateTime?
+  endDate        DateTime?
+  status         String    @default("PLANNING") // PLANNING | ACTIVE | ON_HOLD | COMPLETED | CANCELLED
+  description    String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  organization   Organization                @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  sites          ConstructionSite[]
+  schedules      ConstructionSchedule[]
+  tasks          ConstructionTask[]
+  boqItems       ConstructionBoqItem[]
+  subcontractors ConstructionSubcontractor[]
+  inspections    ConstructionInspection[]
+
+  @@unique([organizationId, code])
+  @@index([organizationId, status])
+}
+
+model ConstructionSite {
+  id             String   @id @default(cuid())
+  organizationId String
+  projectId      String
+  name           String
+  address        String?
+  siteManager    String?
+  status         String   @default("ACTIVE") // ACTIVE | PAUSED | CLOSED
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization             @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  project      ConstructionProject      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  inspections  ConstructionInspection[]
+
+  @@index([organizationId, projectId, status])
+}
+
+model ConstructionSchedule {
+  id             String    @id @default(cuid())
+  organizationId String
+  projectId      String
+  name           String
+  kind           String    @default("PHASE") // PHASE | MILESTONE | BASELINE
+  startDate      DateTime
+  endDate        DateTime?
+  status         String    @default("PLANNED") // PLANNED | ACTIVE | COMPLETED | DELAYED
+  notes          String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  organization Organization        @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  project      ConstructionProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  tasks        ConstructionTask[]
+
+  @@index([organizationId, projectId, status])
+  @@index([organizationId, projectId, startDate])
+}
+
+model ConstructionTask {
+  id              String    @id @default(cuid())
+  organizationId  String
+  projectId       String
+  scheduleId      String?
+  title           String
+  description     String?
+  subcontractorId String?
+  startDate       DateTime?
+  endDate         DateTime?
+  progress        Int       @default(0)
+  status          String    @default("TODO") // TODO | IN_PROGRESS | BLOCKED | DONE | CANCELLED
+  priority        String    @default("NORMAL") // LOW | NORMAL | HIGH | URGENT
+  notes           String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  organization  Organization               @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  project       ConstructionProject        @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  schedule      ConstructionSchedule?      @relation(fields: [scheduleId], references: [id], onDelete: SetNull)
+  subcontractor ConstructionSubcontractor? @relation(fields: [subcontractorId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, projectId, status])
+  @@index([organizationId, scheduleId])
+  @@index([organizationId, subcontractorId])
+}
+
+model ConstructionBoqItem {
+  id             String   @id @default(cuid())
+  organizationId String
+  projectId      String
+  itemCode       String?
+  description    String
+  category       String   @default("MATERIAL") // MATERIAL | LABOR | EQUIPMENT | SUBCONTRACT | OTHER
+  unit           String   @default("unit") // m3 | m2 | m | kg | unit | lump
+  quantity       Decimal  @default(0) @db.Decimal(14, 3)
+  rateKes        Decimal  @default(0) @db.Decimal(14, 2)
+  totalKes       Decimal  @default(0) @db.Decimal(14, 2)
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization        @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  project      ConstructionProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, projectId, category])
+}
+
+model ConstructionSubcontractor {
+  id             String   @id @default(cuid())
+  organizationId String
+  projectId      String
+  name           String
+  trade          String   @default("GENERAL") // ELECTRICAL | PLUMBING | MASONRY | CARPENTRY | STEEL | PAINTING | HVAC | GENERAL
+  contactName    String?
+  phone          String?
+  email          String?
+  contractKes    Decimal? @db.Decimal(14, 2)
+  status         String   @default("ACTIVE") // ACTIVE | SUSPENDED | COMPLETED | CANCELLED
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization        @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  project      ConstructionProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  tasks        ConstructionTask[]
+
+  @@index([organizationId, projectId, trade, status])
+}
+
+model ConstructionInspection {
+  id             String   @id @default(cuid())
+  organizationId String
+  projectId      String
+  siteId         String?
+  title          String
+  type           String   @default("ROUTINE") // ROUTINE | SAFETY | QUALITY | HANDOVER | REGULATORY
+  inspectedBy    String?
+  inspectedAt    DateTime @default(now())
+  result         String   @default("PENDING") // PENDING | PASSED | FAILED | CONDITIONAL
+  findings       String?
+  photoUrls      String[] @default([])
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization        @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  project      ConstructionProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  site         ConstructionSite?   @relation(fields: [siteId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, projectId, result])
+  @@index([organizationId, siteId, inspectedAt])
+}
+
+// ============================================================
+// MODULE #47 - PRODUCT LIFECYCLE & QUALITY
+// ISOLATED: plm_* tables. Read-only FK to Product only.
+// Zero contact with BillOfMaterial, BOMComponent, QualityCheck,
+// or QualityInspection (ERP manufacturing tables).
+// ============================================================
+
+model PlmItem {
+  id             String   @id @default(cuid())
+  organizationId String
+  productId      String?
+  name           String
+  internalCode   String?
+  description    String?
+  category       String?
+  lifecycleStage String   @default("DESIGN")
+  status         String   @default("ACTIVE")
+  owner          String?
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization   Organization       @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  product        Product?           @relation(fields: [productId], references: [id])
+  revisions      PlmRevision[]
+  specifications PlmSpecification[]
+  ecrs           PlmEcr[]
+  qualityTests   PlmQualityTest[]
+
+  @@index([organizationId])
+  @@index([status])
+  @@map("plm_item")
+}
+
+model PlmRevision {
+  id             String   @id @default(cuid())
+  organizationId String
+  itemId         String
+  revisionCode   String
+  revisionDate   DateTime @default(now())
+  description    String?
+  status         String   @default("DRAFT")
+  approvedBy     String?
+  approvedAt     DateTime?
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  item           PlmItem      @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@unique([itemId, revisionCode])
+  @@index([organizationId])
+  @@index([itemId])
+  @@map("plm_revision")
+}
+
+model PlmSpecification {
+  id             String   @id @default(cuid())
+  organizationId String
+  itemId         String
+  name           String
+  category       String?
+  targetValue    String?
+  minValue       String?
+  maxValue       String?
+  unit           String?
+  testMethod     String?
+  isMandatory    Boolean  @default(true)
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  item           PlmItem      @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId])
+  @@index([itemId])
+  @@map("plm_specification")
+}
+
+model PlmEcr {
+  id             String   @id @default(cuid())
+  organizationId String
+  itemId         String
+  ecrNumber      String
+  title          String
+  description    String?
+  reason         String?
+  priority       String   @default("NORMAL")
+  status         String   @default("DRAFT")
+  requestedBy    String?
+  approvedBy     String?
+  approvedAt     DateTime?
+  implementedAt  DateTime?
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  item           PlmItem      @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, ecrNumber])
+  @@index([organizationId])
+  @@index([status])
+  @@map("plm_ecr")
+}
+
+model PlmQualityTest {
+  id             String   @id @default(cuid())
+  organizationId String
+  itemId         String
+  testCode       String
+  testName       String
+  testType       String   @default("INSPECTION")
+  sampleSize     Int?
+  passedQty      Float    @default(0)
+  failedQty      Float    @default(0)
+  result         String   @default("PENDING")
+  performedBy    String?
+  performedAt    DateTime?
+  findings       String?
+  correctiveAction String?
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  item           PlmItem      @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId])
+  @@index([itemId])
+  @@index([result])
+  @@map("plm_quality_test")
+}
+
