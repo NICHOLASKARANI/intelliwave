@@ -282,6 +282,12 @@ model Organization {
   aiEvalRuns                 AiEvalRun[]
   aiPromptLogs               AiPromptLog[]
   aiIncidents                AiIncident[]
+  apiCatalogEntries          ApiCatalogEntry[]
+  apiEndpoints               ApiEndpoint[]
+  apiCredentials             ApiCredential[]
+  apiCallLogs                ApiCallLog[]
+  webhookSubscriptions       WebhookSubscription[]
+  webhookDeliveries          WebhookDelivery[]
 }
 
 model Project {
@@ -6708,4 +6714,142 @@ model AiIncident {
   @@index([organizationId, status])
   @@index([organizationId, severity])
   @@map("AiIncident")
+}
+
+// ============================================================
+// MODULE #92 — API & ENTERPRISE INTEGRATION
+// ============================================================
+
+model ApiCatalogEntry {
+  id             String   @id @default(cuid())
+  organizationId String
+  code           String
+  name           String
+  description    String?
+  baseUrl        String
+  docsUrl        String?
+  authType       String   @default("BEARER") // NONE | BEARER | API_KEY | OAUTH2 | BASIC | HMAC
+  category       String   @default("GENERAL") // PAYMENTS | SMS | MAPS | AI | ERP | GENERAL
+  status         String   @default("ACTIVE")
+  metadata       Json     @default("{}")
+  createdBy      String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  endpoints    ApiEndpoint[]
+  credentials  ApiCredential[]
+  callLogs     ApiCallLog[]
+
+  @@unique([organizationId, code])
+  @@index([organizationId, status])
+  @@index([organizationId, category])
+  @@map("ApiCatalogEntry")
+}
+
+model ApiEndpoint {
+  id             String   @id @default(cuid())
+  organizationId String
+  catalogId      String
+  method         String   @default("GET") // GET | POST | PUT | PATCH | DELETE
+  path           String
+  description    String?
+  rateLimitRpm   Int      @default(60)
+  costKesPerCall Float?
+  status         String   @default("ACTIVE")
+  createdAt      DateTime @default(now())
+
+  organization Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  catalog      ApiCatalogEntry @relation(fields: [catalogId], references: [id], onDelete: Cascade)
+  calls        ApiCallLog[]
+
+  @@index([organizationId, catalogId])
+  @@map("ApiEndpoint")
+}
+
+model ApiCredential {
+  id             String    @id @default(cuid())
+  organizationId String
+  catalogId      String
+  label          String
+  authType       String    @default("BEARER")
+  secretEnc      String // should be encrypted at rest; raw never returned
+  expiresAt      DateTime?
+  lastUsedAt     DateTime?
+  status         String    @default("ACTIVE") // ACTIVE | REVOKED | EXPIRED
+  createdBy      String?
+  createdAt      DateTime  @default(now())
+
+  organization Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  catalog      ApiCatalogEntry @relation(fields: [catalogId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, catalogId, status])
+  @@map("ApiCredential")
+}
+
+model ApiCallLog {
+  id              String   @id @default(cuid())
+  organizationId  String
+  catalogId       String
+  endpointId      String?
+  method          String
+  path            String
+  statusCode      Int?
+  durationMs      Int?
+  requestIp       String?
+  requestPreview  String?
+  responsePreview String?
+  costKes         Float?
+  errorMessage    String?
+  createdAt       DateTime @default(now())
+
+  organization Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  catalog      ApiCatalogEntry @relation(fields: [catalogId], references: [id], onDelete: Cascade)
+  endpoint     ApiEndpoint?    @relation(fields: [endpointId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, catalogId, createdAt])
+  @@index([organizationId, statusCode])
+  @@map("ApiCallLog")
+}
+
+model WebhookSubscription {
+  id             String    @id @default(cuid())
+  organizationId String
+  name           String
+  targetUrl      String
+  secret         String?
+  events         String[]  @default([]) // e.g. ["payment.paid","order.created"]
+  status         String    @default("ACTIVE") // ACTIVE | PAUSED | DISABLED
+  lastDeliveryAt DateTime?
+  createdBy      String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  organization Organization      @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  deliveries   WebhookDelivery[]
+
+  @@index([organizationId, status])
+  @@map("WebhookSubscription")
+}
+
+model WebhookDelivery {
+  id             String    @id @default(cuid())
+  organizationId String
+  subscriptionId String
+  eventType      String
+  payload        Json
+  status         String    @default("PENDING") // PENDING | SUCCESS | FAILED | RETRYING
+  httpStatus     Int?
+  attemptNo      Int       @default(1)
+  nextAttemptAt  DateTime?
+  errorMessage   String?
+  deliveredAt    DateTime?
+  createdAt      DateTime  @default(now())
+
+  organization Organization        @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  subscription WebhookSubscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, subscriptionId, createdAt])
+  @@index([organizationId, status, nextAttemptAt])
+  @@map("WebhookDelivery")
 }
