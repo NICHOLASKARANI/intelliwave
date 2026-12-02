@@ -250,6 +250,11 @@ model Organization {
   wstCollections         WstCollection[]
   wstBins                WstBin[]
   wstRecyclingBatches    WstRecyclingBatch[]
+  medicalTenders        MedicalTender[]
+  tenderBids            TenderBid[]
+  coldChainLogs         ColdChainLog[]
+  productRecalls        ProductRecall[]
+  lotTraces             LotTrace[]
 }
 
 model Project {
@@ -4284,7 +4289,7 @@ model TwinAlert {
   @@map("TwinAlert")
 }
 
-// ============================================ WAVVE SI ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â HOSPITAL & HEALTHCARE ============================================
+// ============================================ WAVVE SI ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â HOSPITAL & HEALTHCARE ============================================
 // Module 3: Patient EHR, Appointments, Labs, Wards, Admissions.
 // Tenant-isolated via organizationId. Added: 2026-11-30
 
@@ -4496,7 +4501,7 @@ model Admission {
 }
 
 // ============================================================
-// MODULE #98 ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â SMART METERING & IoT
+// MODULE #98 ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â SMART METERING & IoT
 // ============================================================
 
 model IotDevice {
@@ -4511,7 +4516,7 @@ model IotDevice {
   status          String    @default("ACTIVE") // ACTIVE | OFFLINE | MAINTENANCE | DECOMMISSIONED
   ingestToken     String?   @unique
   meterNumber     String? // for utility meters, M-Pesa-linked
-  tariffKesPerKwh Float? // KES per kWh (electricity) or per mÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â³ (water)
+  tariffKesPerKwh Float? // KES per kWh (electricity) or per mÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â³ (water)
   lastSeenAt      DateTime?
   firmwareId      String?
   metadata        Json      @default("{}")
@@ -4629,7 +4634,7 @@ model DeviceAlert {
 }
 
 // ============================================================
-// MODULE #97 ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â DIGITAL ASSET & MEDIA RIGHTS
+// MODULE #97 ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â DIGITAL ASSET & MEDIA RIGHTS
 // ============================================================
 
 model MediaCollection {
@@ -4767,7 +4772,7 @@ model MediaRight {
 }
 
 // ============================================================
-// SMART FACTORY ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Module 20
+// SMART FACTORY ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â Module 20
 // NOTICE: Model is "FactoryWorkOrder" to avoid collision with existing
 // "WorkOrder" (ERP manufacturing order, Module 1-19). Both coexist safely.
 // ============================================================
@@ -4887,7 +4892,7 @@ model FactoryWorkOrder {
 }
 
 // ============================================================
-// MODULE 19 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â BEAUTY, SALON & SPA
+// MODULE 19 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â BEAUTY, SALON & SPA
 // Note: our appointment model is "SalonAppointment" (not "Appointment")
 // to avoid collision with the existing Appointment model at line ~4308
 // that belongs to another module. Zero overlap.
@@ -5010,7 +5015,7 @@ model SalonPackageItem {
 }
 
 // ============================================================
-// MODULE 18 Ã¢â‚¬â€ CAR BOOKING & RENTAL
+// MODULE 18 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â CAR BOOKING & RENTAL
 // All models prefixed "Rental*" to avoid collision with shared
 // Customer, Invoice, Contract, Reservation, Document models.
 // Zero overlap.
@@ -5158,7 +5163,7 @@ model RentalDocument {
 }
 
 // ============================================================
-// MODULE 17 â€” FITNESS & GYM MANAGEMENT
+// MODULE 17 Ã¢â‚¬â€ FITNESS & GYM MANAGEMENT
 // All models Gym* prefixed. Zero overlap with existing
 // Attendance, Customer, or other shared models.
 // ============================================================
@@ -5312,7 +5317,7 @@ model GymAttendance {
 }
 
 // ============================================================
-// MODULE 16 — CONSTRUCTION & ENGINEERING
+// MODULE 16 â€” CONSTRUCTION & ENGINEERING
 // All models Construction* prefixed. Zero overlap with
 // existing Project, Contract, Invoice, Customer, Document.
 // ============================================================
@@ -5875,3 +5880,137 @@ model WstRecyclingBatch {
   @@map("wst_recycling_batch")
 }
 
+
+
+// ============================================ WAVVE SI — MEDICAL SUPPLIES ============================================
+// Module 4: Tenders, Cold-chain, Recalls, Lot traceability.
+// Reuses Supplier/PurchaseOrder/Batch/GoodsReceipt. Added: 2026-12-02
+
+model MedicalTender {
+  id                String    @id @default(cuid())
+  organizationId    String
+  tenderNumber      String
+  title             String
+  description       String?
+  category          String?
+  estimatedValue    Decimal?  @db.Decimal(14, 2)
+  currency          String    @default("KES")
+  publishedAt       DateTime?
+  closingAt         DateTime?
+  status            String    @default("DRAFT")
+  awardedBidId      String?
+  awardedSupplierId String?
+  awardedAt         DateTime?
+  notes             String?
+  createdBy         String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  organization      Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  bids              TenderBid[]
+
+  @@index([organizationId], map: "idx_mt_org")
+  @@index([organizationId, status], map: "idx_mt_org_status")
+  @@index([organizationId, closingAt], map: "idx_mt_org_closing")
+}
+
+model TenderBid {
+  id                String    @id @default(cuid())
+  organizationId    String
+  tenderId          String
+  supplierId        String?
+  supplierName      String
+  bidAmount         Decimal   @db.Decimal(14, 2)
+  currency          String    @default("KES")
+  deliveryDays      Int?
+  complianceNotes   String?
+  status            String    @default("SUBMITTED")
+  submittedAt       DateTime  @default(now())
+  evaluatedScore    Decimal?  @db.Decimal(5, 2)
+  notes             String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  organization      Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  tender            MedicalTender @relation(fields: [tenderId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId], map: "idx_tb_org")
+  @@index([tenderId], map: "idx_tb_tender")
+  @@index([organizationId, status], map: "idx_tb_org_status")
+}
+
+model ColdChainLog {
+  id                String    @id @default(cuid())
+  organizationId    String
+  productId         String?
+  productName       String
+  batchNumber       String?
+  location          String?
+  temperatureC      Decimal   @db.Decimal(5, 2)
+  minAllowedC       Decimal?  @db.Decimal(5, 2)
+  maxAllowedC       Decimal?  @db.Decimal(5, 2)
+  isWithinRange     Boolean   @default(true)
+  recordedBy        String?
+  recordedAt        DateTime  @default(now())
+  notes             String?
+  createdAt         DateTime  @default(now())
+
+  organization      Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId], map: "idx_ccl_org")
+  @@index([organizationId, recordedAt], map: "idx_ccl_org_recorded")
+  @@index([organizationId, productId], map: "idx_ccl_org_product")
+}
+
+model ProductRecall {
+  id                String    @id @default(cuid())
+  organizationId    String
+  recallNumber      String
+  productId         String?
+  productName       String
+  batchNumber       String?
+  reason            String
+  severity          String    @default("MEDIUM")
+  affectedQuantity  Int?
+  status            String    @default("OPEN")
+  initiatedBy       String?
+  initiatedAt       DateTime  @default(now())
+  resolvedAt        DateTime?
+  resolutionNotes   String?
+  notes             String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  organization      Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId], map: "idx_pr_org")
+  @@index([organizationId, status], map: "idx_pr_org_status")
+  @@index([organizationId, severity], map: "idx_pr_org_severity")
+}
+
+model LotTrace {
+  id                String    @id @default(cuid())
+  organizationId    String
+  batchNumber       String
+  productId         String?
+  productName       String
+  supplierId        String?
+  supplierName      String?
+  receivedAt        DateTime?
+  expiryDate        DateTime?
+  patientId         String?
+  patientName       String?
+  dispensedAt       DateTime?
+  dispensedBy       String?
+  quantity          Int?
+  status            String    @default("IN_STOCK")
+  notes             String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  organization      Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId], map: "idx_lt_org")
+  @@index([organizationId, batchNumber], map: "idx_lt_org_batch")
+  @@index([organizationId, patientId], map: "idx_lt_org_patient")
+}
