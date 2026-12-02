@@ -276,6 +276,12 @@ model Organization {
   geoDatasets                GeoDataset[]
   geoAnalysisRuns            GeoAnalysisRun[]
   geoImports                 GeoImport[]
+  aiModels                   AiModel[]
+  aiModelVersions            AiModelVersion[]
+  aiEvaluations              AiEvaluation[]
+  aiEvalRuns                 AiEvalRun[]
+  aiPromptLogs               AiPromptLog[]
+  aiIncidents                AiIncident[]
 }
 
 model Project {
@@ -6552,4 +6558,154 @@ model GeoImport {
 
   @@index([organizationId, layerId, startedAt])
   @@map("GeoImport")
+}
+
+// ============================================================
+// MODULE #93 — AI GOVERNANCE & MODEL LIFECYCLE
+// ============================================================
+
+model AiModel {
+  id             String   @id @default(cuid())
+  organizationId String
+  code           String
+  name           String
+  description    String?
+  modelType      String   @default("LLM") // LLM | VISION | CLASSIFICATION | RECOMMENDATION | REGRESSION | OTHER
+  provider       String   @default("INTERNAL") // INTERNAL | OPENAI | ANTHROPIC | GOOGLE | META | LOCAL | OTHER
+  status         String   @default("ACTIVE") // ACTIVE | DEPRECATED | RETIRED | PILOT
+  riskLevel      String   @default("LOW") // LOW | MEDIUM | HIGH | CRITICAL
+  owner          String?
+  intendedUse    String?
+  limitations    String?
+  metadata       Json     @default("{}")
+  createdBy      String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  versions     AiModelVersion[]
+  evaluations  AiEvaluation[]
+  promptLogs   AiPromptLog[]
+  incidents    AiIncident[]
+
+  @@unique([organizationId, code])
+  @@index([organizationId, status])
+  @@index([organizationId, modelType])
+  @@index([organizationId, riskLevel])
+  @@map("AiModel")
+}
+
+model AiModelVersion {
+  id             String    @id @default(cuid())
+  organizationId String
+  modelId        String
+  version        String
+  description    String?
+  deployedAt     DateTime?
+  retiredAt      DateTime?
+  status         String    @default("ACTIVE") // ACTIVE | DEPRECATED | RETIRED
+  changeLog      String?
+  metadata       Json      @default("{}")
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  model        AiModel      @relation(fields: [modelId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, modelId, version])
+  @@index([organizationId, modelId])
+  @@map("AiModelVersion")
+}
+
+model AiEvaluation {
+  id             String   @id @default(cuid())
+  organizationId String
+  modelId        String
+  name           String
+  description    String?
+  evalType       String   @default("ACCURACY") // ACCURACY | FAIRNESS | SAFETY | ROBUSTNESS | LATENCY | COST
+  metric         String   @default("score") // score | f1 | precision | recall | bleu | rouge | custom
+  threshold      Float?
+  status         String   @default("ACTIVE")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  model        AiModel      @relation(fields: [modelId], references: [id], onDelete: Cascade)
+  runs         AiEvalRun[]
+
+  @@index([organizationId, modelId])
+  @@map("AiEvaluation")
+}
+
+model AiEvalRun {
+  id             String   @id @default(cuid())
+  organizationId String
+  evaluationId   String
+  versionId      String?
+  runNumber      Int
+  inputSummary   String?
+  result         Float?
+  passed         Boolean  @default(false)
+  costKes        Float?
+  runBy          String?
+  durationMs     Int?
+  notes          String?
+  createdAt      DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  evaluation   AiEvaluation @relation(fields: [evaluationId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, evaluationId, createdAt])
+  @@map("AiEvalRun")
+}
+
+model AiPromptLog {
+  id              String   @id @default(cuid())
+  organizationId  String
+  modelId         String
+  versionId       String?
+  promptHash      String
+  promptPreview   String?
+  responseSummary String?
+  tokensIn        Int      @default(0)
+  tokensOut       Int      @default(0)
+  costKes         Float?
+  flagged         Boolean  @default(false)
+  flagReason      String?
+  userId          String?
+  requestId       String?
+  metadata        Json     @default("{}")
+  createdAt       DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  model        AiModel      @relation(fields: [modelId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, modelId, createdAt])
+  @@index([organizationId, flagged])
+  @@map("AiPromptLog")
+}
+
+model AiIncident {
+  id             String    @id @default(cuid())
+  organizationId String
+  modelId        String
+  versionId      String?
+  severity       String    @default("WARNING") // INFO | WARNING | CRITICAL
+  title          String
+  description    String?
+  category       String    @default("OTHER") // BIAS | HALLUCINATION | HARMFUL | OUTAGE | PRIVACY | SECURITY | OTHER
+  status         String    @default("OPEN") // OPEN | INVESTIGATING | RESOLVED | DISMISSED
+  resolvedBy     String?
+  resolvedAt     DateTime?
+  resolution     String?
+  detectedAt     DateTime  @default(now())
+  createdAt      DateTime  @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  model        AiModel      @relation(fields: [modelId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, status])
+  @@index([organizationId, severity])
+  @@map("AiIncident")
 }
