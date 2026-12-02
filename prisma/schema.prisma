@@ -235,26 +235,35 @@ model Organization {
   constructionBoqItems       ConstructionBoqItem[]
   constructionSubcontractors ConstructionSubcontractor[]
   constructionInspections    ConstructionInspection[]
-  plmItems              PlmItem[]
-  plmRevisions          PlmRevision[]
-  plmSpecifications     PlmSpecification[]
-  plmEcrs               PlmEcr[]
-  plmQualityTests       PlmQualityTest[]
-  evtEvents              EvtEvent[]
-  evtTicketTypes         EvtTicketType[]
-  evtRegistrations       EvtRegistration[]
-  evtSessions            EvtSession[]
-  evtSpeakers            EvtSpeaker[]
-  wstCustomers           WstCustomer[]
-  wstRoutes              WstRoute[]
-  wstCollections         WstCollection[]
-  wstBins                WstBin[]
-  wstRecyclingBatches    WstRecyclingBatch[]
-  medicalTenders        MedicalTender[]
-  tenderBids            TenderBid[]
-  coldChainLogs         ColdChainLog[]
-  productRecalls        ProductRecall[]
-  lotTraces             LotTrace[]
+  plmItems                   PlmItem[]
+  plmRevisions               PlmRevision[]
+  plmSpecifications          PlmSpecification[]
+  plmEcrs                    PlmEcr[]
+  plmQualityTests            PlmQualityTest[]
+  evtEvents                  EvtEvent[]
+  evtTicketTypes             EvtTicketType[]
+  evtRegistrations           EvtRegistration[]
+  evtSessions                EvtSession[]
+  evtSpeakers                EvtSpeaker[]
+  wstCustomers               WstCustomer[]
+  wstRoutes                  WstRoute[]
+  wstCollections             WstCollection[]
+  wstBins                    WstBin[]
+  wstRecyclingBatches        WstRecyclingBatch[]
+  medicalTenders             MedicalTender[]
+  tenderBids                 TenderBid[]
+  coldChainLogs              ColdChainLog[]
+  productRecalls             ProductRecall[]
+  lotTraces                  LotTrace[]
+  books                      Book[]
+  bookLoans                  BookLoan[]
+  bookReservations           BookReservation[]
+  billingPlans               BillingPlan[]
+  billingPlanTiers           BillingPlanTier[]
+  billingCoupons             BillingCoupon[]
+  subscriptionCycles         SubscriptionCycle[]
+  subscriptionInvoices       SubscriptionInvoice[]
+  dunningAttempts            DunningAttempt[]
 }
 
 model Project {
@@ -545,13 +554,13 @@ model Customer {
   salesOrders    SalesOrder[]
   reservations   Reservation[]
 
-  ecomOrders     EcomOrder[]
-  ccareGuardians CcareGuardian[]
-  ispSubscribers IspSubscriber[]
+  ecomOrders       EcomOrder[]
+  ccareGuardians   CcareGuardian[]
+  ispSubscribers   IspSubscriber[]
+  evtRegistrations EvtRegistration[]
+  wstCustomers     WstCustomer[]
 
   @@index([organizationId], map: "idx_customer_org")
-  evtRegistrations       EvtRegistration[]
-  wstCustomers           WstCustomer[]
 }
 
 model Contact {
@@ -797,9 +806,9 @@ model Product {
 
   ecomCartItems  EcomCartItem[]
   ecomOrderItems EcomOrderItem[]
+  plmItems       PlmItem[]
 
   @@index([organizationId], map: "idx_product_org")
-  plmItems              PlmItem[]
 }
 
 model StockQuantity {
@@ -4289,7 +4298,7 @@ model TwinAlert {
   @@map("TwinAlert")
 }
 
-// ============================================ WAVVE SI ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â HOSPITAL & HEALTHCARE ============================================
+// ============================================ WAVVE SI ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â HOSPITAL & HEALTHCARE ============================================
 // Module 3: Patient EHR, Appointments, Labs, Wards, Admissions.
 // Tenant-isolated via organizationId. Added: 2026-11-30
 
@@ -4501,7 +4510,7 @@ model Admission {
 }
 
 // ============================================================
-// MODULE #98 ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â SMART METERING & IoT
+// MODULE #98 ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â SMART METERING & IoT
 // ============================================================
 
 model IotDevice {
@@ -4516,7 +4525,7 @@ model IotDevice {
   status          String    @default("ACTIVE") // ACTIVE | OFFLINE | MAINTENANCE | DECOMMISSIONED
   ingestToken     String?   @unique
   meterNumber     String? // for utility meters, M-Pesa-linked
-  tariffKesPerKwh Float? // KES per kWh (electricity) or per mÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â³ (water)
+  tariffKesPerKwh Float? // KES per kWh (electricity) or per mÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â³ (water)
   lastSeenAt      DateTime?
   firmwareId      String?
   metadata        Json      @default("{}")
@@ -4634,7 +4643,7 @@ model DeviceAlert {
 }
 
 // ============================================================
-// MODULE #97 ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â DIGITAL ASSET & MEDIA RIGHTS
+// MODULE #97 ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â DIGITAL ASSET & MEDIA RIGHTS
 // ============================================================
 
 model MediaCollection {
@@ -4772,7 +4781,7 @@ model MediaRight {
 }
 
 // ============================================================
-// SMART FACTORY ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â Module 20
+// SMART FACTORY ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â Module 20
 // NOTICE: Model is "FactoryWorkOrder" to avoid collision with existing
 // "WorkOrder" (ERP manufacturing order, Module 1-19). Both coexist safely.
 // ============================================================
@@ -4892,7 +4901,7 @@ model FactoryWorkOrder {
 }
 
 // ============================================================
-// MODULE 19 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â BEAUTY, SALON & SPA
+// MODULE 19 ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â BEAUTY, SALON & SPA
 // Note: our appointment model is "SalonAppointment" (not "Appointment")
 // to avoid collision with the existing Appointment model at line ~4308
 // that belongs to another module. Zero overlap.
@@ -5015,7 +5024,7 @@ model SalonPackageItem {
 }
 
 // ============================================================
-// MODULE 18 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â CAR BOOKING & RENTAL
+// MODULE 18 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â CAR BOOKING & RENTAL
 // All models prefixed "Rental*" to avoid collision with shared
 // Customer, Invoice, Contract, Reservation, Document models.
 // Zero overlap.
@@ -5163,7 +5172,7 @@ model RentalDocument {
 }
 
 // ============================================================
-// MODULE 17 Ã¢â‚¬â€ FITNESS & GYM MANAGEMENT
+// MODULE 17 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â FITNESS & GYM MANAGEMENT
 // All models Gym* prefixed. Zero overlap with existing
 // Attendance, Customer, or other shared models.
 // ============================================================
@@ -5317,7 +5326,7 @@ model GymAttendance {
 }
 
 // ============================================================
-// MODULE 16 â€” CONSTRUCTION & ENGINEERING
+// MODULE 16 Ã¢â‚¬â€ CONSTRUCTION & ENGINEERING
 // All models Construction* prefixed. Zero overlap with
 // existing Project, Contract, Invoice, Customer, Document.
 // ============================================================
@@ -5517,21 +5526,21 @@ model PlmItem {
 }
 
 model PlmRevision {
-  id             String   @id @default(cuid())
+  id             String    @id @default(cuid())
   organizationId String
   itemId         String
   revisionCode   String
-  revisionDate   DateTime @default(now())
+  revisionDate   DateTime  @default(now())
   description    String?
-  status         String   @default("DRAFT")
+  status         String    @default("DRAFT")
   approvedBy     String?
   approvedAt     DateTime?
   notes          String?
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
 
-  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  item           PlmItem      @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  item         PlmItem      @relation(fields: [itemId], references: [id], onDelete: Cascade)
 
   @@unique([itemId, revisionCode])
   @@index([organizationId])
@@ -5555,8 +5564,8 @@ model PlmSpecification {
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
 
-  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  item           PlmItem      @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  item         PlmItem      @relation(fields: [itemId], references: [id], onDelete: Cascade)
 
   @@index([organizationId])
   @@index([itemId])
@@ -5564,25 +5573,25 @@ model PlmSpecification {
 }
 
 model PlmEcr {
-  id             String   @id @default(cuid())
+  id             String    @id @default(cuid())
   organizationId String
   itemId         String
   ecrNumber      String
   title          String
   description    String?
   reason         String?
-  priority       String   @default("NORMAL")
-  status         String   @default("DRAFT")
+  priority       String    @default("NORMAL")
+  status         String    @default("DRAFT")
   requestedBy    String?
   approvedBy     String?
   approvedAt     DateTime?
   implementedAt  DateTime?
   notes          String?
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
 
-  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  item           PlmItem      @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  item         PlmItem      @relation(fields: [itemId], references: [id], onDelete: Cascade)
 
   @@unique([organizationId, ecrNumber])
   @@index([organizationId])
@@ -5591,26 +5600,26 @@ model PlmEcr {
 }
 
 model PlmQualityTest {
-  id             String   @id @default(cuid())
-  organizationId String
-  itemId         String
-  testCode       String
-  testName       String
-  testType       String   @default("INSPECTION")
-  sampleSize     Int?
-  passedQty      Float    @default(0)
-  failedQty      Float    @default(0)
-  result         String   @default("PENDING")
-  performedBy    String?
-  performedAt    DateTime?
-  findings       String?
+  id               String    @id @default(cuid())
+  organizationId   String
+  itemId           String
+  testCode         String
+  testName         String
+  testType         String    @default("INSPECTION")
+  sampleSize       Int?
+  passedQty        Float     @default(0)
+  failedQty        Float     @default(0)
+  result           String    @default("PENDING")
+  performedBy      String?
+  performedAt      DateTime?
+  findings         String?
   correctiveAction String?
-  notes          String?
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
+  notes            String?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
 
-  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  item           PlmItem      @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  item         PlmItem      @relation(fields: [itemId], references: [id], onDelete: Cascade)
 
   @@index([organizationId])
   @@index([itemId])
@@ -5626,28 +5635,28 @@ model PlmQualityTest {
 // ============================================================
 
 model EvtEvent {
-  id             String   @id @default(cuid())
-  organizationId String
-  title          String
-  description    String?
-  type           String   @default("CONFERENCE")
-  venue          String?
-  virtual        Boolean  @default(false)
-  startDate      DateTime
-  endDate        DateTime
-  capacity       Int?
-  status         String   @default("PLANNING")
-  imageUrl       String?
+  id              String   @id @default(cuid())
+  organizationId  String
+  title           String
+  description     String?
+  type            String   @default("CONFERENCE")
+  venue           String?
+  virtual         Boolean  @default(false)
+  startDate       DateTime
+  endDate         DateTime
+  capacity        Int?
+  status          String   @default("PLANNING")
+  imageUrl        String?
   registrationUrl String?
-  notes          String?
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
+  notes           String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
 
-  organization   Organization       @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  ticketTypes    EvtTicketType[]
-  registrations  EvtRegistration[]
-  sessions       EvtSession[]
-  speakers       EvtSpeaker[]
+  organization  Organization      @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  ticketTypes   EvtTicketType[]
+  registrations EvtRegistration[]
+  sessions      EvtSession[]
+  speakers      EvtSpeaker[]
 
   @@index([organizationId])
   @@index([status])
@@ -5668,9 +5677,9 @@ model EvtTicketType {
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
 
-  organization   Organization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  event          EvtEvent         @relation(fields: [eventId], references: [id], onDelete: Cascade)
-  registrations  EvtRegistration[]
+  organization  Organization      @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  event         EvtEvent          @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  registrations EvtRegistration[]
 
   @@index([organizationId])
   @@index([eventId])
@@ -5696,10 +5705,10 @@ model EvtRegistration {
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
 
-  organization   Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  event          EvtEvent      @relation(fields: [eventId], references: [id], onDelete: Cascade)
-  ticketType     EvtTicketType? @relation(fields: [ticketTypeId], references: [id])
-  customer       Customer?     @relation(fields: [customerId], references: [id])
+  organization Organization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  event        EvtEvent       @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  ticketType   EvtTicketType? @relation(fields: [ticketTypeId], references: [id])
+  customer     Customer?      @relation(fields: [customerId], references: [id])
 
   @@index([organizationId])
   @@index([eventId])
@@ -5723,9 +5732,9 @@ model EvtSession {
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
 
-  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  event          EvtEvent     @relation(fields: [eventId], references: [id], onDelete: Cascade)
-  speaker        EvtSpeaker?  @relation(fields: [speakerId], references: [id])
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  event        EvtEvent     @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  speaker      EvtSpeaker?  @relation(fields: [speakerId], references: [id])
 
   @@index([organizationId])
   @@index([eventId])
@@ -5747,9 +5756,9 @@ model EvtSpeaker {
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
 
-  organizer      Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  event          EvtEvent     @relation(fields: [eventId], references: [id], onDelete: Cascade)
-  sessions       EvtSession[]
+  organizer Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  event     EvtEvent     @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  sessions  EvtSession[]
 
   @@index([organizationId])
   @@index([eventId])
@@ -5779,10 +5788,10 @@ model WstCustomer {
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
 
-  organization   Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  customer       Customer?       @relation(fields: [customerId], references: [id])
-  bins           WstBin[]
-  collections    WstCollection[]
+  organization Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  customer     Customer?       @relation(fields: [customerId], references: [id])
+  bins         WstBin[]
+  collections  WstCollection[]
 
   @@index([organizationId])
   @@index([status])
@@ -5803,31 +5812,31 @@ model WstRoute {
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
 
-  organization   Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  collections    WstCollection[]
+  organization Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  collections  WstCollection[]
 
   @@index([organizationId])
   @@map("wst_route")
 }
 
 model WstCollection {
-  id             String   @id @default(cuid())
+  id             String    @id @default(cuid())
   organizationId String
   customerId     String
   routeId        String?
   scheduledDate  DateTime
   collectedAt    DateTime?
   weightKg       Float?
-  wasteType      String   @default("GENERAL")
-  status         String   @default("SCHEDULED")
+  wasteType      String    @default("GENERAL")
+  status         String    @default("SCHEDULED")
   collectedBy    String?
   notes          String?
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
 
-  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  customer       WstCustomer  @relation(fields: [customerId], references: [id], onDelete: Cascade)
-  route          WstRoute?    @relation(fields: [routeId], references: [id])
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  customer     WstCustomer  @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  route        WstRoute?    @relation(fields: [routeId], references: [id])
 
   @@index([organizationId])
   @@index([customerId])
@@ -5848,8 +5857,8 @@ model WstBin {
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
 
-  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  customer       WstCustomer  @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  customer     WstCustomer  @relation(fields: [customerId], references: [id], onDelete: Cascade)
 
   @@unique([organizationId, code])
   @@index([organizationId])
@@ -5858,7 +5867,7 @@ model WstBin {
 }
 
 model WstRecyclingBatch {
-  id             String   @id @default(cuid())
+  id             String    @id @default(cuid())
   organizationId String
   batchNumber    String
   materialType   String
@@ -5866,13 +5875,13 @@ model WstRecyclingBatch {
   sourceNotes    String?
   destination    String?
   processedAt    DateTime?
-  status         String   @default("COLLECTED")
+  status         String    @default("COLLECTED")
   revenue        Float?
   notes          String?
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
 
-  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
 
   @@unique([organizationId, batchNumber])
   @@index([organizationId])
@@ -5880,9 +5889,7 @@ model WstRecyclingBatch {
   @@map("wst_recycling_batch")
 }
 
-
-
-// ============================================ WAVVE SI — MEDICAL SUPPLIES ============================================
+// ============================================ WAVVE SI â€” MEDICAL SUPPLIES ============================================
 // Module 4: Tenders, Cold-chain, Recalls, Lot traceability.
 // Reuses Supplier/PurchaseOrder/Batch/GoodsReceipt. Added: 2026-12-02
 
@@ -5906,8 +5913,8 @@ model MedicalTender {
   createdAt         DateTime  @default(now())
   updatedAt         DateTime  @updatedAt
 
-  organization      Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  bids              TenderBid[]
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  bids         TenderBid[]
 
   @@index([organizationId], map: "idx_mt_org")
   @@index([organizationId, status], map: "idx_mt_org_status")
@@ -5915,24 +5922,24 @@ model MedicalTender {
 }
 
 model TenderBid {
-  id                String    @id @default(cuid())
-  organizationId    String
-  tenderId          String
-  supplierId        String?
-  supplierName      String
-  bidAmount         Decimal   @db.Decimal(14, 2)
-  currency          String    @default("KES")
-  deliveryDays      Int?
-  complianceNotes   String?
-  status            String    @default("SUBMITTED")
-  submittedAt       DateTime  @default(now())
-  evaluatedScore    Decimal?  @db.Decimal(5, 2)
-  notes             String?
-  createdAt         DateTime  @default(now())
-  updatedAt         DateTime  @updatedAt
+  id              String   @id @default(cuid())
+  organizationId  String
+  tenderId        String
+  supplierId      String?
+  supplierName    String
+  bidAmount       Decimal  @db.Decimal(14, 2)
+  currency        String   @default("KES")
+  deliveryDays    Int?
+  complianceNotes String?
+  status          String   @default("SUBMITTED")
+  submittedAt     DateTime @default(now())
+  evaluatedScore  Decimal? @db.Decimal(5, 2)
+  notes           String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
 
-  organization      Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  tender            MedicalTender @relation(fields: [tenderId], references: [id], onDelete: Cascade)
+  organization Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  tender       MedicalTender @relation(fields: [tenderId], references: [id], onDelete: Cascade)
 
   @@index([organizationId], map: "idx_tb_org")
   @@index([tenderId], map: "idx_tb_tender")
@@ -5940,22 +5947,22 @@ model TenderBid {
 }
 
 model ColdChainLog {
-  id                String    @id @default(cuid())
-  organizationId    String
-  productId         String?
-  productName       String
-  batchNumber       String?
-  location          String?
-  temperatureC      Decimal   @db.Decimal(5, 2)
-  minAllowedC       Decimal?  @db.Decimal(5, 2)
-  maxAllowedC       Decimal?  @db.Decimal(5, 2)
-  isWithinRange     Boolean   @default(true)
-  recordedBy        String?
-  recordedAt        DateTime  @default(now())
-  notes             String?
-  createdAt         DateTime  @default(now())
+  id             String   @id @default(cuid())
+  organizationId String
+  productId      String?
+  productName    String
+  batchNumber    String?
+  location       String?
+  temperatureC   Decimal  @db.Decimal(5, 2)
+  minAllowedC    Decimal? @db.Decimal(5, 2)
+  maxAllowedC    Decimal? @db.Decimal(5, 2)
+  isWithinRange  Boolean  @default(true)
+  recordedBy     String?
+  recordedAt     DateTime @default(now())
+  notes          String?
+  createdAt      DateTime @default(now())
 
-  organization      Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
 
   @@index([organizationId], map: "idx_ccl_org")
   @@index([organizationId, recordedAt], map: "idx_ccl_org_recorded")
@@ -5963,25 +5970,25 @@ model ColdChainLog {
 }
 
 model ProductRecall {
-  id                String    @id @default(cuid())
-  organizationId    String
-  recallNumber      String
-  productId         String?
-  productName       String
-  batchNumber       String?
-  reason            String
-  severity          String    @default("MEDIUM")
-  affectedQuantity  Int?
-  status            String    @default("OPEN")
-  initiatedBy       String?
-  initiatedAt       DateTime  @default(now())
-  resolvedAt        DateTime?
-  resolutionNotes   String?
-  notes             String?
-  createdAt         DateTime  @default(now())
-  updatedAt         DateTime  @updatedAt
+  id               String    @id @default(cuid())
+  organizationId   String
+  recallNumber     String
+  productId        String?
+  productName      String
+  batchNumber      String?
+  reason           String
+  severity         String    @default("MEDIUM")
+  affectedQuantity Int?
+  status           String    @default("OPEN")
+  initiatedBy      String?
+  initiatedAt      DateTime  @default(now())
+  resolvedAt       DateTime?
+  resolutionNotes  String?
+  notes            String?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
 
-  organization      Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
 
   @@index([organizationId], map: "idx_pr_org")
   @@index([organizationId, status], map: "idx_pr_org_status")
@@ -5989,28 +5996,274 @@ model ProductRecall {
 }
 
 model LotTrace {
-  id                String    @id @default(cuid())
-  organizationId    String
-  batchNumber       String
-  productId         String?
-  productName       String
-  supplierId        String?
-  supplierName      String?
-  receivedAt        DateTime?
-  expiryDate        DateTime?
-  patientId         String?
-  patientName       String?
-  dispensedAt       DateTime?
-  dispensedBy       String?
-  quantity          Int?
-  status            String    @default("IN_STOCK")
-  notes             String?
-  createdAt         DateTime  @default(now())
-  updatedAt         DateTime  @updatedAt
+  id             String    @id @default(cuid())
+  organizationId String
+  batchNumber    String
+  productId      String?
+  productName    String
+  supplierId     String?
+  supplierName   String?
+  receivedAt     DateTime?
+  expiryDate     DateTime?
+  patientId      String?
+  patientName    String?
+  dispensedAt    DateTime?
+  dispensedBy    String?
+  quantity       Int?
+  status         String    @default("IN_STOCK")
+  notes          String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
 
-  organization      Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
 
   @@index([organizationId], map: "idx_lt_org")
   @@index([organizationId, batchNumber], map: "idx_lt_org_batch")
   @@index([organizationId, patientId], map: "idx_lt_org_patient")
+}
+
+// ============================================ WAVVE SI — LIBRARY & KNOWLEDGE ============================================
+// Module 5: Book catalogue, circulation, reservations, knowledge repositories.
+// Reuses KnowledgeArticle + Customer. Added: 2026-12-02
+
+model Book {
+  id              String   @id @default(cuid())
+  organizationId  String
+  isbn            String?
+  title           String
+  author          String?
+  publisher       String?
+  category        String?
+  edition         String?
+  publishedYear   Int?
+  language        String   @default("English")
+  description     String?
+  coverUrl        String?
+  totalCopies     Int      @default(1)
+  availableCopies Int      @default(1)
+  shelfLocation   String?
+  status          String   @default("ACTIVE")
+  isEbook         Boolean  @default(false)
+  ebookUrl        String?
+  tags            String?
+  notes           String?
+  createdBy       String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  organization Organization      @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  loans        BookLoan[]
+  reservations BookReservation[]
+
+  @@index([organizationId], map: "idx_book_org")
+  @@index([organizationId, status], map: "idx_book_org_status")
+  @@index([organizationId, category], map: "idx_book_org_category")
+  @@index([organizationId, isbn], map: "idx_book_org_isbn")
+}
+
+model BookLoan {
+  id             String    @id @default(cuid())
+  organizationId String
+  bookId         String
+  memberId       String?
+  memberName     String
+  memberPhone    String?
+  borrowedAt     DateTime  @default(now())
+  dueAt          DateTime
+  returnedAt     DateTime?
+  status         String    @default("BORROWED")
+  fineAmount     Decimal?  @db.Decimal(10, 2)
+  finePaid       Boolean   @default(false)
+  renewedCount   Int       @default(0)
+  notes          String?
+  issuedBy       String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  book         Book         @relation(fields: [bookId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId], map: "idx_bl_org")
+  @@index([organizationId, status], map: "idx_bl_org_status")
+  @@index([bookId], map: "idx_bl_book")
+  @@index([organizationId, dueAt], map: "idx_bl_org_due")
+}
+
+model BookReservation {
+  id             String    @id @default(cuid())
+  organizationId String
+  bookId         String
+  memberId       String?
+  memberName     String
+  memberPhone    String?
+  reservedAt     DateTime  @default(now())
+  status         String    @default("PENDING")
+  notifiedAt     DateTime?
+  fulfilledAt    DateTime?
+  cancelledAt    DateTime?
+  notes          String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  book         Book         @relation(fields: [bookId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId], map: "idx_br_org")
+  @@index([organizationId, status], map: "idx_br_org_status")
+  @@index([bookId], map: "idx_br_book")
+}
+
+// ============================================================
+// MODULE #96 — SUBSCRIPTION & RECURRING REVENUE
+// ============================================================
+
+model BillingPlan {
+  id              String   @id @default(cuid())
+  organizationId  String
+  code            String
+  name            String
+  description     String?
+  billingModel    String   @default("FLAT") // FLAT | TIERED | USAGE | HYBRID
+  interval        String   @default("MONTHLY") // MONTHLY | QUARTERLY | ANNUAL
+  basePriceKes    Float    @default(0)
+  trialDays       Int      @default(0)
+  graceDays       Int      @default(3)
+  prorationPolicy String   @default("PRORATED") // PRORATED | NEXT_CYCLE | NONE
+  status          String   @default("ACTIVE") // ACTIVE | ARCHIVED
+  metadata        Json     @default("{}")
+  createdBy       String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  organization Organization        @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  tiers        BillingPlanTier[]
+  coupons      BillingCoupon[]
+  cycles       SubscriptionCycle[]
+
+  @@unique([organizationId, code])
+  @@index([organizationId, status])
+  @@map("BillingPlan")
+}
+
+model BillingPlanTier {
+  id             String   @id @default(cuid())
+  organizationId String
+  planId         String
+  fromUnit       Float // start of tier (inclusive)
+  toUnit         Float? // end of tier (exclusive), null = unlimited
+  unitPriceKes   Float
+  flatFeeKes     Float    @default(0)
+  createdAt      DateTime @default(now())
+
+  plan         BillingPlan  @relation(fields: [planId], references: [id], onDelete: Cascade)
+  Organization Organization @relation(fields: [organizationId], references: [id])
+
+  @@index([organizationId, planId])
+  @@map("BillingPlanTier")
+}
+
+model BillingCoupon {
+  id              String    @id @default(cuid())
+  organizationId  String
+  planId          String?
+  code            String
+  description     String?
+  discountType    String    @default("PERCENT") // PERCENT | FIXED
+  discountValue   Float
+  currencyCode    String    @default("KES")
+  maxRedemptions  Int?
+  redemptionCount Int       @default(0)
+  validFrom       DateTime  @default(now())
+  validTo         DateTime?
+  status          String    @default("ACTIVE") // ACTIVE | EXPIRED | REVOKED
+  createdAt       DateTime  @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  plan         BillingPlan? @relation(fields: [planId], references: [id], onDelete: SetNull)
+
+  @@unique([organizationId, code])
+  @@index([organizationId, status])
+  @@map("BillingCoupon")
+}
+
+model SubscriptionCycle {
+  id                 String    @id @default(cuid())
+  organizationId     String
+  planId             String
+  subscriptionId     String? // logical FK to existing Subscription table
+  customerId         String?
+  status             String    @default("ACTIVE") // TRIAL | ACTIVE | PAST_DUE | CANCELLED | EXPIRED
+  currentPeriodStart DateTime
+  currentPeriodEnd   DateTime
+  trialEndsAt        DateTime?
+  cancelAt           DateTime?
+  quantity           Float     @default(1)
+  metadata           Json      @default("{}")
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  organization    Organization          @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  plan            BillingPlan           @relation(fields: [planId], references: [id], onDelete: Restrict)
+  invoices        SubscriptionInvoice[]
+  dunningAttempts DunningAttempt[]
+
+  @@index([organizationId, status])
+  @@index([organizationId, currentPeriodEnd])
+  @@index([organizationId, customerId])
+  @@map("SubscriptionCycle")
+}
+
+model SubscriptionInvoice {
+  id             String    @id @default(cuid())
+  organizationId String
+  cycleId        String
+  invoiceNumber  String
+  periodStart    DateTime
+  periodEnd      DateTime
+  subtotalKes    Float
+  discountKes    Float     @default(0)
+  taxKes         Float     @default(0)
+  totalKes       Float
+  amountPaidKes  Float     @default(0)
+  currencyCode   String    @default("KES")
+  paymentRef     String? // M-Pesa trans id
+  status         String    @default("OPEN") // OPEN | PAID | VOID | UNCOLLECTIBLE | REFUNDED
+  dueAt          DateTime
+  issuedAt       DateTime  @default(now())
+  paidAt         DateTime?
+  notes          String?
+
+  organization    Organization      @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  cycle           SubscriptionCycle @relation(fields: [cycleId], references: [id], onDelete: Cascade)
+  dunningAttempts DunningAttempt[]
+
+  @@unique([organizationId, invoiceNumber])
+  @@index([organizationId, status])
+  @@index([organizationId, dueAt])
+  @@map("SubscriptionInvoice")
+}
+
+model DunningAttempt {
+  id             String    @id @default(cuid())
+  organizationId String
+  cycleId        String
+  invoiceId      String?
+  attemptNo      Int
+  channel        String    @default("MPESA") // MPESA | CARD | BANK | MANUAL
+  status         String    @default("PENDING") // PENDING | SUCCESS | FAILED | SKIPPED
+  scheduledAt    DateTime  @default(now())
+  attemptedAt    DateTime?
+  nextAttemptAt  DateTime?
+  amountKes      Float
+  paymentRef     String?
+  failureReason  String?
+  createdAt      DateTime  @default(now())
+
+  organization Organization         @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  cycle        SubscriptionCycle    @relation(fields: [cycleId], references: [id], onDelete: Cascade)
+  invoice      SubscriptionInvoice? @relation(fields: [invoiceId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, status, scheduledAt])
+  @@index([organizationId, cycleId])
+  @@map("DunningAttempt")
 }
