@@ -240,6 +240,11 @@ model Organization {
   plmSpecifications     PlmSpecification[]
   plmEcrs               PlmEcr[]
   plmQualityTests       PlmQualityTest[]
+  evtEvents              EvtEvent[]
+  evtTicketTypes         EvtTicketType[]
+  evtRegistrations       EvtRegistration[]
+  evtSessions            EvtSession[]
+  evtSpeakers            EvtSpeaker[]
 }
 
 model Project {
@@ -535,6 +540,7 @@ model Customer {
   ispSubscribers IspSubscriber[]
 
   @@index([organizationId], map: "idx_customer_org")
+  evtRegistrations       EvtRegistration[]
 }
 
 model Contact {
@@ -5599,5 +5605,143 @@ model PlmQualityTest {
   @@index([itemId])
   @@index([result])
   @@map("plm_quality_test")
+}
+
+// ============================================================
+// MODULE #46 - EVENTS, CONFERENCES & EXHIBITION
+// ISOLATED: evt_* tables. Zero FK to global Event (marketing),
+// Session (auth), SupportTicket, or Invoice. Customer link is
+// optional (public attendees may not be CRM customers).
+// ============================================================
+
+model EvtEvent {
+  id             String   @id @default(cuid())
+  organizationId String
+  title          String
+  description    String?
+  type           String   @default("CONFERENCE")
+  venue          String?
+  virtual        Boolean  @default(false)
+  startDate      DateTime
+  endDate        DateTime
+  capacity       Int?
+  status         String   @default("PLANNING")
+  imageUrl       String?
+  registrationUrl String?
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization   Organization       @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  ticketTypes    EvtTicketType[]
+  registrations  EvtRegistration[]
+  sessions       EvtSession[]
+  speakers       EvtSpeaker[]
+
+  @@index([organizationId])
+  @@index([status])
+  @@map("evt_event")
+}
+
+model EvtTicketType {
+  id             String   @id @default(cuid())
+  organizationId String
+  eventId        String
+  name           String
+  description    String?
+  price          Float    @default(0)
+  currency       String   @default("KES")
+  quantity       Int?
+  soldCount      Int      @default(0)
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization   Organization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  event          EvtEvent         @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  registrations  EvtRegistration[]
+
+  @@index([organizationId])
+  @@index([eventId])
+  @@map("evt_ticket_type")
+}
+
+model EvtRegistration {
+  id             String   @id @default(cuid())
+  organizationId String
+  eventId        String
+  ticketTypeId   String?
+  customerId     String?
+  attendeeName   String
+  attendeeEmail  String?
+  attendeePhone  String?
+  quantity       Int      @default(1)
+  totalAmount    Float    @default(0)
+  currency       String   @default("KES")
+  paymentStatus  String   @default("UNPAID")
+  paymentRef     String?
+  status         String   @default("CONFIRMED")
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization   Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  event          EvtEvent      @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  ticketType     EvtTicketType? @relation(fields: [ticketTypeId], references: [id])
+  customer       Customer?     @relation(fields: [customerId], references: [id])
+
+  @@index([organizationId])
+  @@index([eventId])
+  @@index([status])
+  @@map("evt_registration")
+}
+
+model EvtSession {
+  id             String   @id @default(cuid())
+  organizationId String
+  eventId        String
+  title          String
+  description    String?
+  room           String?
+  startTime      DateTime
+  endTime        DateTime
+  capacity       Int?
+  speakerId      String?
+  status         String   @default("SCHEDULED")
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  event          EvtEvent     @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  speaker        EvtSpeaker?  @relation(fields: [speakerId], references: [id])
+
+  @@index([organizationId])
+  @@index([eventId])
+  @@map("evt_session")
+}
+
+model EvtSpeaker {
+  id             String   @id @default(cuid())
+  organizationId String
+  eventId        String
+  fullName       String
+  title          String?
+  organization   String?
+  bio            String?
+  email          String?
+  phone          String?
+  photoUrl       String?
+  sessionCount   Int      @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organizer      Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  event          EvtEvent     @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  sessions       EvtSession[]
+
+  @@index([organizationId])
+  @@index([eventId])
+  @@map("evt_speaker")
 }
 
