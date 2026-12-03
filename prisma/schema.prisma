@@ -318,6 +318,10 @@ model Organization {
   itsmChanges            ItsmChange[]
   itsmVulnerabilities    ItsmVulnerability[]
   itsmRunbooks           ItsmRunbook[]
+  docRetentionPolicies    DocRetentionPolicy[]
+  docRetentionAssignments DocRetentionAssignment[]
+  docAccessControls       DocAccessControl[]
+  docClassifications      DocClassification[]
 }
 
 model Project {
@@ -3491,6 +3495,8 @@ model Document {
   @@index([folderId])
   @@index([category])
   @@index([createdAt])
+  retentionAssignments  DocRetentionAssignment[]
+  accessControls        DocAccessControl[]
 }
 
 model DocumentShare {
@@ -7667,5 +7673,108 @@ model ItsmRunbook {
   @@index([organizationId])
   @@index([status])
   @@map("itsm_runbook")
+}
+
+// ============================================================
+// MODULE #42 - ENTERPRISE DOCUMENT & RECORDS MANAGEMENT
+// EXTENDS existing Document subsystem (folders/versions/
+// shares/signatures/OCR). Adds compliance layer: retention,
+// ACL, classification, legal hold. Zero duplicate concepts.
+// ============================================================
+
+model DocRetentionPolicy {
+  id                String   @id @default(cuid())
+  organizationId    String
+  code              String
+  name              String
+  description       String?
+  retentionMonths   Int
+  dispositionAction String   @default("ARCHIVE")
+  legalHold         Boolean  @default(false)
+  isActive          Boolean  @default(true)
+  notes             String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  organization      Organization            @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  assignments       DocRetentionAssignment[]
+  classifications   DocClassification[]
+
+  @@unique([organizationId, code])
+  @@index([organizationId])
+  @@index([isActive])
+  @@map("doc_retention_policy")
+}
+
+model DocRetentionAssignment {
+  id                  String    @id @default(cuid())
+  organizationId      String
+  documentId          String
+  policyId            String
+  retainUntil         DateTime?
+  legalHold           Boolean   @default(false)
+  legalHoldReason     String?
+  reviewAt            DateTime?
+  disposedAt          DateTime?
+  disposedBy          String?
+  dispositionNotes    String?
+  status              String    @default("ACTIVE")
+  notes               String?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  organization        Organization       @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  document            Document           @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  policy              DocRetentionPolicy @relation(fields: [policyId], references: [id])
+
+  @@unique([documentId, policyId])
+  @@index([organizationId])
+  @@index([documentId])
+  @@index([status])
+  @@map("doc_retention_assignment")
+}
+
+model DocAccessControl {
+  id             String   @id @default(cuid())
+  organizationId String
+  documentId     String
+  subjectType    String   @default("USER")
+  subjectId      String
+  subjectName    String?
+  permission     String   @default("VIEW")
+  grantedBy      String?
+  grantedAt      DateTime @default(now())
+  expiresAt      DateTime?
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  document       Document     @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@unique([documentId, subjectType, subjectId])
+  @@index([organizationId])
+  @@index([documentId])
+  @@map("doc_access_control")
+}
+
+model DocClassification {
+  id                String   @id @default(cuid())
+  organizationId    String
+  name              String
+  sensitivity       String   @default("INTERNAL")
+  description       String?
+  retentionPolicyId String?
+  isActive          Boolean  @default(true)
+  notes             String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  organization      Organization        @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  retentionPolicy   DocRetentionPolicy? @relation(fields: [retentionPolicyId], references: [id])
+
+  @@unique([organizationId, name])
+  @@index([organizationId])
+  @@map("doc_classification")
 }
 
