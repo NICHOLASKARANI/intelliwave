@@ -313,6 +313,11 @@ model Organization {
   resResults             ResResult[]
   resEquipments          ResEquipment[]
   resProtocols           ResProtocol[]
+  itsmAssets             ItsmAsset[]
+  itsmIncidents          ItsmIncident[]
+  itsmChanges            ItsmChange[]
+  itsmVulnerabilities    ItsmVulnerability[]
+  itsmRunbooks           ItsmRunbook[]
 }
 
 model Project {
@@ -7490,5 +7495,177 @@ model ResProtocol {
   @@index([organizationId])
   @@index([status])
   @@map("res_protocol")
+}
+
+// ============================================================
+// MODULE #43 - CYBERSECURITY & IT SERVICE MANAGEMENT
+// ISOLATED: itsm_* tables. Zero FK to SupportTicket (global,
+// no organizationId), AuditLog, SecurityEvent, IncidentRecord,
+// or any auth/executive security table.
+// ============================================================
+
+model ItsmAsset {
+  id             String   @id @default(cuid())
+  organizationId String
+  assetTag       String
+  name           String
+  assetType      String   @default("SERVER")
+  category       String?
+  manufacturer   String?
+  model          String?
+  serialNumber   String?
+  ipAddress      String?
+  hostname       String?
+  location       String?
+  owner          String?
+  environment    String   @default("PRODUCTION")
+  criticality    String   @default("MEDIUM")
+  status         String   @default("ACTIVE")
+  purchaseDate   DateTime?
+  warrantyUntil  DateTime?
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  incidents      ItsmIncident[]
+  changes        ItsmChange[]
+  vulnerabilities ItsmAssetVulnerability[]
+
+  @@unique([organizationId, assetTag])
+  @@index([organizationId])
+  @@index([status])
+  @@map("itsm_asset")
+}
+
+model ItsmIncident {
+  id             String   @id @default(cuid())
+  organizationId String
+  incidentNumber String
+  title          String
+  description    String?
+  assetId        String?
+  category       String   @default("OTHER")
+  severity       String   @default("MEDIUM")
+  priority       String   @default("MEDIUM")
+  status         String   @default("OPEN")
+  reportedBy     String?
+  assignedTo     String?
+  reportedAt     DateTime @default(now())
+  acknowledgedAt DateTime?
+  resolvedAt     DateTime?
+  closedAt       DateTime?
+  resolutionNotes String?
+  rootCause      String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  asset          ItsmAsset?   @relation(fields: [assetId], references: [id])
+
+  @@unique([organizationId, incidentNumber])
+  @@index([organizationId])
+  @@index([status])
+  @@index([severity])
+  @@map("itsm_incident")
+}
+
+model ItsmChange {
+  id             String   @id @default(cuid())
+  organizationId String
+  changeNumber   String
+  title          String
+  description    String?
+  assetId        String?
+  changeType     String   @default("STANDARD")
+  riskLevel      String   @default("LOW")
+  status         String   @default("DRAFT")
+  requestedBy    String?
+  approvedBy     String?
+  approvedAt     DateTime?
+  scheduledStart DateTime?
+  scheduledEnd   DateTime?
+  implementedAt  DateTime?
+  rollbackPlan   String?
+  testPlan       String?
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  asset          ItsmAsset?   @relation(fields: [assetId], references: [id])
+
+  @@unique([organizationId, changeNumber])
+  @@index([organizationId])
+  @@index([status])
+  @@map("itsm_change")
+}
+
+model ItsmVulnerability {
+  id             String   @id @default(cuid())
+  organizationId String
+  cveId          String?
+  title          String
+  description    String?
+  severity       String   @default("MEDIUM")
+  cvssScore      Float?
+  category       String?
+  discoveredAt   DateTime @default(now())
+  discoveredBy   String?
+  status         String   @default("OPEN")
+  remediatedAt   DateTime?
+  remediationPlan String?
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  assets         ItsmAssetVulnerability[]
+
+  @@index([organizationId])
+  @@index([status])
+  @@index([severity])
+  @@map("itsm_vulnerability")
+}
+
+model ItsmAssetVulnerability {
+  id              String   @id @default(cuid())
+  assetId         String
+  vulnerabilityId String
+  status          String   @default("AFFECTED")
+  patchedAt       DateTime?
+  createdAt       DateTime @default(now())
+
+  asset           ItsmAsset        @relation(fields: [assetId], references: [id], onDelete: Cascade)
+  vulnerability   ItsmVulnerability @relation(fields: [vulnerabilityId], references: [id], onDelete: Cascade)
+
+  @@unique([assetId, vulnerabilityId])
+  @@index([assetId])
+  @@index([vulnerabilityId])
+  @@map("itsm_asset_vulnerability")
+}
+
+model ItsmRunbook {
+  id             String   @id @default(cuid())
+  organizationId String
+  code           String?
+  title          String
+  category       String   @default("INCIDENT_RESPONSE")
+  description    String?
+  steps          String?
+  owner          String?
+  version        String   @default("1.0")
+  status         String   @default("DRAFT")
+  lastReviewedAt DateTime?
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, code, version])
+  @@index([organizationId])
+  @@index([status])
+  @@map("itsm_runbook")
 }
 
