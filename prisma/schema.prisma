@@ -307,6 +307,12 @@ model Organization {
   lawCourtDates              LawCourtDate[]
   lawDocuments               LawDocument[]
   lawInvoices                LawInvoice[]
+  resProjects            ResProject[]
+  resSamples             ResSample[]
+  resTests               ResTest[]
+  resResults             ResResult[]
+  resEquipments          ResEquipment[]
+  resProtocols           ResProtocol[]
 }
 
 model Project {
@@ -7328,3 +7334,161 @@ model LawInvoice {
   @@index([organizationId, status])
   @@index([organizationId, clientId])
 }
+
+// ============================================================
+// MODULE #44 - LABORATORY & SCIENTIFIC RESEARCH
+// ISOLATED: res_* tables. Zero FK to LabOrder, LabResult
+// (hospital clinical), QualityCheck, QualityInspection (ERP QC),
+// or Patient. Scientific research (R&D, universities, biotech).
+// ============================================================
+
+model ResProject {
+  id             String   @id @default(cuid())
+  organizationId String
+  code           String?
+  title          String
+  description    String?
+  principalInvestigator String?
+  fundingSource  String?
+  budget         Float?
+  startDate      DateTime?
+  endDate        DateTime?
+  status         String   @default("PLANNING")
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  samples        ResSample[]
+
+  @@unique([organizationId, code])
+  @@index([organizationId])
+  @@index([status])
+  @@map("res_project")
+}
+
+model ResSample {
+  id             String   @id @default(cuid())
+  organizationId String
+  projectId      String?
+  sampleCode     String
+  sampleType     String
+  description    String?
+  collectedAt    DateTime @default(now())
+  collectedBy    String?
+  location       String?
+  storageLocation String?
+  status         String   @default("AVAILABLE")
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  project        ResProject?  @relation(fields: [projectId], references: [id])
+  tests          ResTest[]
+
+  @@unique([organizationId, sampleCode])
+  @@index([organizationId])
+  @@index([projectId])
+  @@index([status])
+  @@map("res_sample")
+}
+
+model ResTest {
+  id             String   @id @default(cuid())
+  organizationId String
+  sampleId       String
+  testCode       String
+  testName       String
+  testType       String   @default("ANALYTICAL")
+  method         String?
+  equipmentId    String?
+  performedBy    String?
+  startedAt      DateTime?
+  completedAt    DateTime?
+  status         String   @default("PENDING")
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  sample         ResSample    @relation(fields: [sampleId], references: [id], onDelete: Cascade)
+  equipment      ResEquipment? @relation(fields: [equipmentId], references: [id])
+  results        ResResult[]
+
+  @@index([organizationId])
+  @@index([sampleId])
+  @@index([status])
+  @@map("res_test")
+}
+
+model ResResult {
+  id             String   @id @default(cuid())
+  organizationId String
+  testId         String
+  parameterName  String
+  value          String
+  unit           String?
+  referenceRange String?
+  flag           String?
+  observedAt     DateTime @default(now())
+  observedBy     String?
+  notes          String?
+  createdAt      DateTime @default(now())
+
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  test           ResTest      @relation(fields: [testId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId])
+  @@index([testId])
+  @@map("res_result")
+}
+
+model ResEquipment {
+  id             String   @id @default(cuid())
+  organizationId String
+  name           String
+  serialNumber   String?
+  manufacturer   String?
+  model          String?
+  location       String?
+  calibrationDue DateTime?
+  lastCalibrated DateTime?
+  status         String   @default("ACTIVE")
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  tests          ResTest[]
+
+  @@index([organizationId])
+  @@index([status])
+  @@map("res_equipment")
+}
+
+model ResProtocol {
+  id             String   @id @default(cuid())
+  organizationId String
+  code           String?
+  name           String
+  version        String   @default("1.0")
+  category       String?
+  owner          String?
+  description    String?
+  documentUrl    String?
+  approvedAt     DateTime?
+  approvedBy     String?
+  status         String   @default("DRAFT")
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, code, version])
+  @@index([organizationId])
+  @@index([status])
+  @@map("res_protocol")
+}
+
