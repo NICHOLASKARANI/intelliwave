@@ -357,6 +357,12 @@ model Organization {
   welfareDisbursements       WelfareDisbursement[]
   welfareAppeals             WelfareAppeal[]
   welfareAudits              WelfareAudit[]
+  bloodDonors                BloodDonor[]
+  bloodDonations             BloodDonation[]
+  bloodUnits                 BloodUnit[]
+  bloodRequests              BloodRequest[]
+  bloodIssues                BloodIssue[]
+  bloodDiscards              BloodDiscard[]
 }
 
 model Project {
@@ -8755,4 +8761,173 @@ model WelfareAudit {
   @@index([organizationId, entityType, entityId])
   @@index([organizationId, createdAt])
   @@map("WelfareAudit")
+}
+
+// ============================================================
+// MODULE #88 — BLOOD BANK
+// ============================================================
+
+model BloodDonor {
+  id             String    @id @default(cuid())
+  organizationId String
+  code           String
+  fullName       String
+  phone          String?
+  email          String?
+  gender         String?
+  dateOfBirth    DateTime?
+  bloodType      String // A+ | A- | B+ | B- | AB+ | AB- | O+ | O-
+  weightKg       Float?
+  lastDonatedAt  DateTime?
+  totalDonations Int       @default(0)
+  county         String?
+  status         String    @default("ACTIVE") // ACTIVE | DEFERRED | INACTIVE
+  deferralReason String?
+  notes          String?
+  createdBy      String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  organization Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  donations    BloodDonation[]
+
+  @@unique([organizationId, code])
+  @@index([organizationId, status])
+  @@index([organizationId, bloodType])
+  @@map("BloodDonor")
+}
+
+model BloodDonation {
+  id              String   @id @default(cuid())
+  organizationId  String
+  donorId         String
+  donationNo      String
+  bloodType       String
+  volumeMl        Int      @default(450)
+  donationType    String   @default("VOLUNTARY") // VOLUNTARY | REPLACEMENT | AUTOLOGOUS
+  collectedAt     DateTime @default(now())
+  collectedBy     String?
+  hemoglobinGdl   Float?
+  status          String   @default("COLLECTED") // COLLECTED | TESTING | RELEASED | REJECTED
+  testHiv         Boolean  @default(false)
+  testHbv         Boolean  @default(false)
+  testHcv         Boolean  @default(false)
+  testSyphilis    Boolean  @default(false)
+  testMalaria     Boolean  @default(false)
+  testNotes       String?
+  donorPaidKes    Float? // if paid donation
+  donorPaymentRef String? // M-Pesa trans ID
+  notes           String?
+  createdBy       String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  donor        BloodDonor   @relation(fields: [donorId], references: [id], onDelete: Cascade)
+  units        BloodUnit[]
+
+  @@unique([organizationId, donationNo])
+  @@index([organizationId, status])
+  @@index([organizationId, bloodType])
+  @@map("BloodDonation")
+}
+
+model BloodUnit {
+  id              String   @id @default(cuid())
+  organizationId  String
+  donationId      String
+  unitNo          String
+  bloodType       String
+  component       String   @default("WHOLE") // WHOLE | PRBC | PLATELETS | PLASMA | CRYO
+  volumeMl        Int
+  collectedAt     DateTime
+  expiresAt       DateTime
+  storageLocation String?
+  status          String   @default("AVAILABLE") // AVAILABLE | RESERVED | ISSUED | EXPIRED | DISCARDED
+  costKes         Float?
+  notes           String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  organization Organization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  donation     BloodDonation  @relation(fields: [donationId], references: [id], onDelete: Cascade)
+  issues       BloodIssue[]
+  discards     BloodDiscard[]
+
+  @@unique([organizationId, unitNo])
+  @@index([organizationId, status])
+  @@index([organizationId, bloodType, component])
+  @@index([organizationId, expiresAt])
+  @@map("BloodUnit")
+}
+
+model BloodRequest {
+  id               String   @id @default(cuid())
+  organizationId   String
+  requestNo        String
+  patientName      String
+  patientId        String?
+  hospital         String?
+  ward             String?
+  requestingDoctor String?
+  bloodType        String
+  component        String   @default("WHOLE") // WHOLE | PRBC | PLATELETS | PLASMA | CRYO
+  unitsRequested   Int      @default(1)
+  urgency          String   @default("ROUTINE") // ROUTINE | URGENT | EMERGENCY
+  status           String   @default("PENDING") // PENDING | APPROVED | FULFILLED | PARTIAL | CANCELLED
+  shaNumber        String? // SHA / NHIF linkage
+  notes            String?
+  requestedAt      DateTime @default(now())
+  createdBy        String?
+  updatedAt        DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  issues       BloodIssue[]
+
+  @@unique([organizationId, requestNo])
+  @@index([organizationId, status])
+  @@index([organizationId, urgency])
+  @@map("BloodRequest")
+}
+
+model BloodIssue {
+  id             String   @id @default(cuid())
+  organizationId String
+  requestId      String?
+  unitId         String
+  issueNo        String
+  issuedTo       String?
+  issuedAt       DateTime @default(now())
+  issuedBy       String?
+  status         String   @default("ISSUED") // ISSUED | RETURNED | TRANSFUSED
+  costKes        Float?
+  paymentRef     String? // M-Pesa trans ID
+  notes          String?
+  createdAt      DateTime @default(now())
+
+  organization Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  request      BloodRequest? @relation(fields: [requestId], references: [id], onDelete: SetNull)
+  unit         BloodUnit     @relation(fields: [unitId], references: [id], onDelete: Restrict)
+
+  @@unique([organizationId, issueNo])
+  @@index([organizationId, status])
+  @@map("BloodIssue")
+}
+
+model BloodDiscard {
+  id             String   @id @default(cuid())
+  organizationId String
+  unitId         String
+  discardNo      String
+  reason         String
+  discardedAt    DateTime @default(now())
+  discardedBy    String?
+  notes          String?
+  createdAt      DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  unit         BloodUnit    @relation(fields: [unitId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, discardNo])
+  @@map("BloodDiscard")
 }
