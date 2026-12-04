@@ -363,6 +363,12 @@ model Organization {
   bloodRequests              BloodRequest[]
   bloodIssues                BloodIssue[]
   bloodDiscards              BloodDiscard[]
+  forestStands               ForestStand[]
+  treeInventories            TreeInventory[]
+  harvestPermits             HarvestPermit[]
+  timberLots                 TimberLot[]
+  chainOfCustodies           ChainOfCustody[]
+  reforestations             Reforestation[]
 }
 
 model Project {
@@ -8930,4 +8936,173 @@ model BloodDiscard {
 
   @@unique([organizationId, discardNo])
   @@map("BloodDiscard")
+}
+
+// ============================================================
+// MODULE #87 — FORESTRY
+// ============================================================
+
+model ForestStand {
+  id             String   @id @default(cuid())
+  organizationId String
+  code           String
+  name           String
+  description    String?
+  standType      String   @default("PLANTATION") // INDIGENOUS | PLANTATION | BAMBOO | MANGROVE | MIXED
+  species        String?
+  county         String?
+  forestStation  String?
+  areaHa         Float?
+  gpsLat         Float?
+  gpsLng         Float?
+  plantedYear    Int?
+  status         String   @default("ACTIVE") // ACTIVE | HARVESTING | RESTING | CLOSED
+  metadata       Json     @default("{}")
+  createdBy      String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization   Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  trees          TreeInventory[]
+  permits        HarvestPermit[]
+  timberLots     TimberLot[]
+  reforestations Reforestation[]
+
+  @@unique([organizationId, code])
+  @@index([organizationId, status])
+  @@index([organizationId, standType])
+  @@index([organizationId, county])
+  @@map("ForestStand")
+}
+
+model TreeInventory {
+  id             String   @id @default(cuid())
+  organizationId String
+  standId        String
+  species        String
+  dbhCm          Float? // diameter at breast height
+  heightM        Float?
+  volumeM3       Float?
+  treeCount      Int      @default(1)
+  gpsLat         Float?
+  gpsLng         Float?
+  healthStatus   String   @default("HEALTHY") // HEALTHY | DISEASED | DAMAGED | DEAD
+  notes          String?
+  inventoryDate  DateTime @default(now())
+  createdBy      String?
+  createdAt      DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  stand        ForestStand  @relation(fields: [standId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, standId])
+  @@index([organizationId, species])
+  @@map("TreeInventory")
+}
+
+model HarvestPermit {
+  id             String   @id @default(cuid())
+  organizationId String
+  standId        String
+  permitNo       String
+  permitType     String   @default("HARVEST") // HARVEST | TRANSPORT | EXPORT
+  holderName     String
+  holderPhone    String?
+  kfsLicenseNo   String? // Kenya Forest Service license
+  volumeM3       Float
+  species        String?
+  validFrom      DateTime
+  validTo        DateTime
+  feeKes         Float
+  paidKes        Float    @default(0)
+  paymentRef     String? // M-Pesa trans ID
+  status         String   @default("PENDING") // PENDING | ACTIVE | EXPIRED | REVOKED
+  notes          String?
+  createdBy      String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  stand        ForestStand  @relation(fields: [standId], references: [id], onDelete: Restrict)
+  timberLots   TimberLot[]
+
+  @@unique([organizationId, permitNo])
+  @@index([organizationId, status])
+  @@index([organizationId, permitType])
+  @@map("HarvestPermit")
+}
+
+model TimberLot {
+  id              String   @id @default(cuid())
+  organizationId  String
+  standId         String
+  permitId        String?
+  lotNo           String
+  species         String?
+  volumeM3        Float
+  gradeQuality    String   @default("A") // A | B | C
+  priceKesPerM3   Float?
+  harvestDate     DateTime @default(now())
+  status          String   @default("AVAILABLE") // AVAILABLE | SOLD | DISPATCHED | DAMAGED
+  storageLocation String?
+  notes           String?
+  createdBy       String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  organization Organization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  stand        ForestStand      @relation(fields: [standId], references: [id], onDelete: Cascade)
+  permit       HarvestPermit?   @relation(fields: [permitId], references: [id], onDelete: SetNull)
+  custodyChain ChainOfCustody[]
+
+  @@unique([organizationId, lotNo])
+  @@index([organizationId, status])
+  @@map("TimberLot")
+}
+
+model ChainOfCustody {
+  id             String   @id @default(cuid())
+  organizationId String
+  lotId          String
+  custodianName  String
+  custodianType  String   @default("SAWMILL") // HARVESTER | TRANSPORTER | SAWMILL | EXPORTER | RETAILER | END_BUYER
+  location       String?
+  transferAt     DateTime @default(now())
+  volumeM3       Float?
+  documentRef    String?
+  notes          String?
+  createdBy      String?
+  createdAt      DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  lot          TimberLot    @relation(fields: [lotId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, lotId, transferAt])
+  @@map("ChainOfCustody")
+}
+
+model Reforestation {
+  id              String   @id @default(cuid())
+  organizationId  String
+  standId         String?
+  activityNo      String
+  activityType    String   @default("PLANTING") // PLANTING | THINNING | PROTECTION | MONITORING
+  species         String?
+  treesPlanted    Int      @default(0)
+  areaHa          Float?
+  county          String?
+  performedAt     DateTime @default(now())
+  performedBy     String?
+  survivalRatePct Float?
+  costKes         Float?
+  notes           String?
+  createdBy       String?
+  createdAt       DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  stand        ForestStand? @relation(fields: [standId], references: [id], onDelete: SetNull)
+
+  @@unique([organizationId, activityNo])
+  @@index([organizationId, activityType])
+  @@map("Reforestation")
 }
