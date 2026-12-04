@@ -351,6 +351,12 @@ model Organization {
   marketFees                 MarketFee[]
   municipalCollections       MunicipalCollection[]
   municipalWaivers           MunicipalWaiver[]
+  beneficiaries              Beneficiary[]
+  welfarePrograms            WelfareProgram[]
+  welfareApplications        WelfareApplication[]
+  welfareDisbursements       WelfareDisbursement[]
+  welfareAppeals             WelfareAppeal[]
+  welfareAudits              WelfareAudit[]
 }
 
 model Project {
@@ -8582,4 +8588,171 @@ model MunicipalWaiver {
   @@unique([organizationId, waiverNo])
   @@index([organizationId, status])
   @@map("MunicipalWaiver")
+}
+
+// ============================================================
+// MODULE #89 — SOCIAL WELFARE
+// ============================================================
+
+model Beneficiary {
+  id               String    @id @default(cuid())
+  organizationId   String
+  code             String
+  fullName         String
+  nationalId       String?
+  phone            String?
+  email            String?
+  gender           String? // MALE | FEMALE | OTHER
+  dateOfBirth      DateTime?
+  county           String?
+  ward             String?
+  village          String?
+  householdSize    Int?
+  monthlyIncomeKes Float?
+  shaNumber        String? // SHA/NHIF linkage
+  vulnerableGroup  String? // ELDERLY | ORPHAN | DISABLED | SINGLE_PARENT | OTHER
+  status           String    @default("ACTIVE") // ACTIVE | SUSPENDED | DECEASED
+  metadata         Json      @default("{}")
+  createdBy        String?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  organization  Organization          @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  applications  WelfareApplication[]
+  disbursements WelfareDisbursement[]
+
+  @@unique([organizationId, code])
+  @@index([organizationId, status])
+  @@index([organizationId, county])
+  @@index([organizationId, vulnerableGroup])
+  @@map("Beneficiary")
+}
+
+model WelfareProgram {
+  id               String    @id @default(cuid())
+  organizationId   String
+  code             String
+  name             String
+  description      String?
+  programType      String    @default("CASH") // CASH | FOOD | EDUCATION | HEALTH | HOUSING | OTHER
+  benefitKes       Float     @default(0)
+  frequency        String    @default("MONTHLY") // ONE_OFF | WEEKLY | MONTHLY | QUARTERLY | ANNUAL
+  maxBeneficiaries Int?
+  eligibilityRules Json      @default("{}")
+  startDate        DateTime?
+  endDate          DateTime?
+  status           String    @default("ACTIVE") // ACTIVE | PAUSED | CLOSED
+  createdBy        String?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  organization  Organization          @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  applications  WelfareApplication[]
+  disbursements WelfareDisbursement[]
+
+  @@unique([organizationId, code])
+  @@index([organizationId, status])
+  @@index([organizationId, programType])
+  @@map("WelfareProgram")
+}
+
+model WelfareApplication {
+  id               String    @id @default(cuid())
+  organizationId   String
+  programId        String
+  beneficiaryId    String
+  applicationNo    String
+  status           String    @default("PENDING") // PENDING | REVIEW | APPROVED | REJECTED | WITHDRAWN
+  eligibilityScore Float?
+  reviewedBy       String?
+  reviewedAt       DateTime?
+  rejectionReason  String?
+  notes            String?
+  metadata         Json      @default("{}")
+  createdBy        String?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  organization  Organization          @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  program       WelfareProgram        @relation(fields: [programId], references: [id], onDelete: Restrict)
+  beneficiary   Beneficiary           @relation(fields: [beneficiaryId], references: [id], onDelete: Cascade)
+  disbursements WelfareDisbursement[]
+
+  @@unique([organizationId, applicationNo])
+  @@index([organizationId, status])
+  @@index([organizationId, programId])
+  @@index([organizationId, beneficiaryId])
+  @@map("WelfareApplication")
+}
+
+model WelfareDisbursement {
+  id             String    @id @default(cuid())
+  organizationId String
+  programId      String
+  applicationId  String?
+  beneficiaryId  String
+  disbursementNo String
+  amountKes      Float
+  method         String    @default("MPESA") // MPESA | BANK | CASH | CHEQUE
+  paymentRef     String? // M-Pesa trans ID
+  status         String    @default("PENDING") // PENDING | PAID | FAILED | REVERSED
+  paidAt         DateTime?
+  failureReason  String?
+  notes          String?
+  approvedBy     String?
+  createdBy      String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  organization Organization        @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  program      WelfareProgram      @relation(fields: [programId], references: [id], onDelete: Restrict)
+  application  WelfareApplication? @relation(fields: [applicationId], references: [id], onDelete: SetNull)
+  beneficiary  Beneficiary         @relation(fields: [beneficiaryId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, disbursementNo])
+  @@index([organizationId, status])
+  @@index([organizationId, method])
+  @@index([organizationId, beneficiaryId])
+  @@map("WelfareDisbursement")
+}
+
+model WelfareAppeal {
+  id             String    @id @default(cuid())
+  organizationId String
+  applicationId  String?
+  disbursementId String?
+  appealNo       String
+  appellantName  String
+  appellantPhone String?
+  reason         String
+  status         String    @default("PENDING") // PENDING | UNDER_REVIEW | UPHELD | DISMISSED
+  resolution     String?
+  resolvedBy     String?
+  resolvedAt     DateTime?
+  createdAt      DateTime  @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, appealNo])
+  @@index([organizationId, status])
+  @@map("WelfareAppeal")
+}
+
+model WelfareAudit {
+  id             String   @id @default(cuid())
+  organizationId String
+  entityType     String // APPLICATION | DISBURSEMENT | PROGRAM | BENEFICIARY
+  entityId       String
+  action         String // CREATE | UPDATE | APPROVE | REJECT | PAY | REVERSE | AUDIT
+  actorId        String?
+  actorName      String?
+  payload        Json     @default("{}")
+  notes          String?
+  createdAt      DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, entityType, entityId])
+  @@index([organizationId, createdAt])
+  @@map("WelfareAudit")
 }
