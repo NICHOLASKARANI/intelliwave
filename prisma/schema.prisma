@@ -322,6 +322,11 @@ model Organization {
   docRetentionAssignments DocRetentionAssignment[]
   docAccessControls       DocAccessControl[]
   docClassifications      DocClassification[]
+  recJobPostings         RecJobPosting[]
+  recCandidates          RecCandidate[]
+  recApplications        RecApplication[]
+  recInterviews          RecInterview[]
+  recOffers              RecOffer[]
 }
 
 model Project {
@@ -1095,6 +1100,7 @@ model Employee {
   trainings          TrainingEnrollment[]
 
   @@index([organizationId], map: "idx_employee_org")
+  recOffersConverted     RecOffer[]
 }
 
 model Attendance {
@@ -7776,5 +7782,158 @@ model DocClassification {
   @@unique([organizationId, name])
   @@index([organizationId])
   @@map("doc_classification")
+}
+
+// ============================================================
+// MODULE #41 - RECRUITMENT & TALENT ACQUISITION (ATS)
+// ISOLATED: rec_* tables. Zero FK to Job/JobApplication
+// (public careers board, no organizationId). Employee link
+// is read-only. Convert offer -> Employee when candidate hired.
+// ============================================================
+
+model RecJobPosting {
+  id             String   @id @default(cuid())
+  organizationId String
+  postingNumber  String
+  title          String
+  department     String?
+  location       String?
+  employmentType String   @default("FULL_TIME")
+  openings       Int      @default(1)
+  salaryMin      Float?
+  salaryMax      Float?
+  currency       String   @default("KES")
+  description    String?
+  requirements   String?
+  hiringManager  String?
+  status         String   @default("DRAFT")
+  priority       String   @default("NORMAL")
+  postedAt       DateTime?
+  closesAt       DateTime?
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization   Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  applications   RecApplication[]
+
+  @@unique([organizationId, postingNumber])
+  @@index([organizationId])
+  @@index([status])
+  @@map("rec_job_posting")
+}
+
+model RecCandidate {
+  id             String   @id @default(cuid())
+  organizationId String
+  fullName       String
+  email          String?
+  phone          String?
+  location       String?
+  linkedinUrl    String?
+  resumeUrl      String?
+  source         String   @default("DIRECT")
+  currentCompany String?
+  currentTitle   String?
+  expectedSalary Float?
+  noticePeriod   String?
+  notes          String?
+  status         String   @default("ACTIVE")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization   Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  applications   RecApplication[]
+
+  @@index([organizationId])
+  @@index([status])
+  @@map("rec_candidate")
+}
+
+model RecApplication {
+  id             String   @id @default(cuid())
+  organizationId String
+  postingId      String
+  candidateId    String
+  stage          String   @default("APPLIED")
+  score          Int?
+  appliedAt      DateTime @default(now())
+  lastActivityAt DateTime @default(now())
+  source         String?
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  posting        RecJobPosting @relation(fields: [postingId], references: [id], onDelete: Cascade)
+  candidate      RecCandidate  @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  interviews     RecInterview[]
+  offers         RecOffer[]
+
+  @@unique([postingId, candidateId])
+  @@index([organizationId])
+  @@index([postingId])
+  @@index([candidateId])
+  @@index([stage])
+  @@map("rec_application")
+}
+
+model RecInterview {
+  id             String   @id @default(cuid())
+  organizationId String
+  applicationId  String
+  round          Int      @default(1)
+  interviewType  String   @default("PHONE")
+  scheduledAt    DateTime
+  durationMinutes Int?
+  interviewerName String?
+  location       String?
+  meetingUrl     String?
+  status         String   @default("SCHEDULED")
+  rating         Int?
+  feedback       String?
+  recommendation String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization   Organization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  application    RecApplication @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId])
+  @@index([applicationId])
+  @@index([scheduledAt])
+  @@map("rec_interview")
+}
+
+model RecOffer {
+  id                   String   @id @default(cuid())
+  organizationId       String
+  applicationId        String
+  offerNumber          String
+  position             String
+  salary               Float
+  currency             String   @default("KES")
+  startDate            DateTime?
+  status               String   @default("DRAFT")
+  sentAt               DateTime?
+  respondedAt          DateTime?
+  expiresAt            DateTime?
+  acceptedAt           DateTime?
+  declinedAt           DateTime?
+  declineReason        String?
+  convertedEmployeeId  String?
+  notes                String?
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  organization   Organization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  application    RecApplication @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  convertedEmployee Employee?   @relation(fields: [convertedEmployeeId], references: [id])
+
+  @@unique([organizationId, offerNumber])
+  @@index([organizationId])
+  @@index([applicationId])
+  @@index([status])
+  @@map("rec_offer")
 }
 
