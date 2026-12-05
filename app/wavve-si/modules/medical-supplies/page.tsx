@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Package, FileText, Thermometer, AlertTriangle, ScanBarcode } from 'lucide-react'
@@ -38,7 +38,7 @@ export default function MedSuppliesDashboard() {
             <Link key={c.label} href={c.href} className="block p-5 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 hover:shadow-lg transition-all">
               <Icon className={`w-6 h-6 ${c.color} mb-3`} />
               <div className="text-xs uppercase tracking-wider text-neutral-500 mb-1">{c.label}</div>
-              <div className="text-2xl font-bold font-mono">{loading ? '…' : c.value}</div>
+              <div className="text-2xl font-bold font-mono">{loading ? 'â€¦' : c.value}</div>
             </Link>
           )
         })}
@@ -50,7 +50,7 @@ export default function MedSuppliesDashboard() {
           <Link href="/wavve-si/modules/medical-supplies/tenders/new" className="p-4 rounded-xl bg-teal-900/10 border border-teal-800/30 hover:bg-teal-900/20 transition-colors">
             <div className="font-bold text-sm">New Tender</div><div className="text-xs text-neutral-500 mt-1">Publish a tender</div>
           </Link>
-          <Link href="/wavve-si/modules/medical-supplies/cold-chain/new" className="p-4 rounded-xl bg-blue-900/10 border border-blue-800/30 hover:bg-blue-900/20 transition-colors">
+          <Link href="/wavve-si/modules/medical-supplies/cold-chain" className="p-4 rounded-xl bg-blue-900/10 border border-blue-800/30 hover:bg-blue-900/20 transition-colors">
             <div className="font-bold text-sm">Log Temperature</div><div className="text-xs text-neutral-500 mt-1">Cold-chain reading</div>
           </Link>
           <Link href="/wavve-si/modules/medical-supplies/recalls/new" className="p-4 rounded-xl bg-amber-900/10 border border-amber-800/30 hover:bg-amber-900/20 transition-colors">

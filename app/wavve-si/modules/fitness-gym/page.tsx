@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Dumbbell, Users, Calendar, CheckSquare, DollarSign, AlertTriangle, Loader2, Plus } from 'lucide-react'
@@ -11,10 +11,10 @@ export default function GymDashboard() {
     authedFetch('/api/wavve-si/gym/stats').then(r => r.json()).then(setS).catch(() => {}).finally(() => setLoading(false))
   }, [])
   const cards = [
-    { label: 'Active Members', value: s?.activeMembers ?? '—', sub: `${s?.membershipsExpiringSoon ?? 0} expiring soon`, icon: Users, href: '/wavve-si/modules/fitness-gym/members', color: 'text-orange-400' },
-    { label: 'Classes Today', value: s?.classesToday ?? '—', sub: 'scheduled', icon: Calendar, href: '/wavve-si/modules/fitness-gym/classes', color: 'text-pink-400' },
-    { label: 'Check-ins Today', value: s?.checkinsToday ?? '—', sub: 'visitors', icon: CheckSquare, href: '/wavve-si/modules/fitness-gym/attendance', color: 'text-cyan-400' },
-    { label: 'Revenue (Month)', value: s?.revenueMonthKes != null ? 'KES ' + Number(s.revenueMonthKes).toFixed(0) : '—', sub: 'paid memberships', icon: DollarSign, href: '/wavve-si/modules/fitness-gym/memberships', color: 'text-emerald-400' },
+    { label: 'Active Members', value: s?.activeMembers ?? 'â€”', sub: `${s?.membershipsExpiringSoon ?? 0} expiring soon`, icon: Users, href: '/wavve-si/modules/fitness-gym/members', color: 'text-orange-400' },
+    { label: 'Classes Today', value: s?.classesToday ?? 'â€”', sub: 'scheduled', icon: Calendar, href: '/wavve-si/modules/fitness-gym/classes', color: 'text-pink-400' },
+    { label: 'Check-ins Today', value: s?.checkinsToday ?? 'â€”', sub: 'visitors', icon: CheckSquare, href: '/wavve-si/modules/fitness-gym/attendance', color: 'text-cyan-400' },
+    { label: 'Revenue (Month)', value: s?.revenueMonthKes != null ? 'KES ' + Number(s.revenueMonthKes).toFixed(0) : 'â€”', sub: 'paid memberships', icon: DollarSign, href: '/wavve-si/modules/fitness-gym/memberships', color: 'text-emerald-400' },
   ]
   return (
     <div>
@@ -35,7 +35,7 @@ export default function GymDashboard() {
             <div className="font-bold text-sm">Add Member</div>
             <div className="text-xs text-neutral-500 mt-1">Register a new member</div>
           </Link>
-          <Link href="/wavve-si/modules/fitness-gym/classes/new" className="p-4 rounded-xl bg-pink-900/10 border border-pink-800/30 hover:bg-pink-900/20 transition-colors">
+          <Link href="/wavve-si/modules/fitness-gym/classes" className="p-4 rounded-xl bg-pink-900/10 border border-pink-800/30 hover:bg-pink-900/20 transition-colors">
             <div className="font-bold text-sm">Schedule Class</div>
             <div className="text-xs text-neutral-500 mt-1">Add to class schedule</div>
           </Link>

@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { GraduationCap, Users, BookOpen, ClipboardList, DollarSign } from 'lucide-react'
@@ -29,7 +29,7 @@ export default function SchoolDashboard() {
             <Link key={c.label} href={c.href} className="block p-5 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 hover:shadow-lg transition-all">
               <Icon className={`w-6 h-6 ${c.color} mb-3`} />
               <div className="text-xs uppercase tracking-wider text-neutral-500 mb-1">{c.label}</div>
-              <div className="text-2xl font-bold font-mono">{loading ? '…' : c.value}</div>
+              <div className="text-2xl font-bold font-mono">{loading ? 'â€¦' : c.value}</div>
             </Link>
           )
         })}
@@ -41,13 +41,13 @@ export default function SchoolDashboard() {
           <Link href="/wavve-si/modules/school/students/new" className="p-4 rounded-xl bg-purple-900/10 border border-purple-800/30 hover:bg-purple-900/20 transition-colors">
             <div className="font-bold text-sm">Admit Student</div><div className="text-xs text-neutral-500 mt-1">Register new student</div>
           </Link>
-          <Link href="/wavve-si/modules/school/classes/new" className="p-4 rounded-xl bg-blue-900/10 border border-blue-800/30 hover:bg-blue-900/20 transition-colors">
+          <Link href="/wavve-si/modules/school/classes" className="p-4 rounded-xl bg-blue-900/10 border border-blue-800/30 hover:bg-blue-900/20 transition-colors">
             <div className="font-bold text-sm">Create Class</div><div className="text-xs text-neutral-500 mt-1">Add new class</div>
           </Link>
           <Link href="/wavve-si/modules/school/exams/new" className="p-4 rounded-xl bg-amber-900/10 border border-amber-800/30 hover:bg-amber-900/20 transition-colors">
             <div className="font-bold text-sm">Schedule Exam</div><div className="text-xs text-neutral-500 mt-1">New exam</div>
           </Link>
-          <Link href="/wavve-si/modules/school/fees/new" className="p-4 rounded-xl bg-emerald-900/10 border border-emerald-800/30 hover:bg-emerald-900/20 transition-colors">
+          <Link href="/wavve-si/modules/school/fees" className="p-4 rounded-xl bg-emerald-900/10 border border-emerald-800/30 hover:bg-emerald-900/20 transition-colors">
             <div className="font-bold text-sm">Fee Structure</div><div className="text-xs text-neutral-500 mt-1">Set fees</div>
           </Link>
         </div>
